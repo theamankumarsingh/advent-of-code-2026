@@ -18,14 +18,14 @@ The `utils/` folder includes helper utilities to auto-generate day folders and s
 
 | Progress | Status |
 |---------|--------|
-| █░░░░░░░░░░░ | 1/12 Days Completed |
+| ██░░░░░░░░░░ | 2/12 Days Completed |
 
 ## ⭐ Daily Completion Status
 
 | Day | Part 1 | Part 2 |
 |-----|--------|--------|
 | Day 1 | ⭐ | ⭐ |
-| Day 2 | ☐ | ☐ |
+| Day 2 | ⭐ | ⭐ |
 | Day 3 | ☐ | ☐ |
 | Day 4 | ☐ | ☐ |
 | Day 5 | ☐ | ☐ |
