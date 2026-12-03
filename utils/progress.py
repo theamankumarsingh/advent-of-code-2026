@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """
-update_progress - Advent of Code progress updater (tamper-proof).
+progress - Advent of Code progress updater (tamper-proof).
 
 Behavior:
 - Total days read from README using strict match: **<N> Days**

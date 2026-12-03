@@ -26,8 +26,8 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
 
-      - name: Run update_progress script
-        run: uv run update_progress
+      - name: Run progress script
+        run: uv run progress
 
       - name: Show README diff (for logging)
         run: git --no-pager diff -- README.md || true

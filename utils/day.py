@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""create_day utility.
+"""day utility.
 
 Behavior:
 - ALWAYS works relative to the repository root (even if run from another directory).
@@ -8,8 +8,8 @@ Behavior:
 - Creates missing files only (does NOT overwrite).
 
 Usage:
-  uv run create_day       -> create today's Day <n>
-  uv run create_day 5     -> create Day 5
+  uv run day       -> create today's Day <n>
+  uv run day 5     -> create Day 5
 
 Creates (if missing):
   Day N/

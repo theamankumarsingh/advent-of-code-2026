@@ -90,12 +90,12 @@ All utilities are run via `uv run`:
 
 ```bash
 uv run aoc 5 2              # run solution for Day 5, Part 2
-uv run create_day 5         # create folder and starter files for Day 5
-uv run create_day           # uses today's date
-uv run update_progress      # update README progress
+uv run day 5                # create folder and starter files for Day 5
+uv run day                  # uses today's date
+uv run progress             # update README progress
 ```
 
-For example, `uv run create_day 5` generates:
+For example, `uv run day 5` generates:
 
 ```
 Day 5/

@@ -6,8 +6,8 @@ requires-python = ">=3.12"
 
 [project.scripts]
 aoc = "utils.aoc:main"
-create_day = "utils.create_day:main"
-update_progress = "utils.update_progress:main"
+day = "utils.day:main"
+progress = "utils.progress:main"
 
 [build-system]
 requires = ["hatchling"]
