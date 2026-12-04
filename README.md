@@ -90,6 +90,7 @@ All utilities are run via `uv run`:
 
 ```bash
 uv run aoc 5 2              # run solution for Day 5, Part 2
+uv run aoc time 5 2         # run solution for Day 5, Part 2 with execution time
 uv run day 5                # create folder and starter files for Day 5
 uv run day                  # uses today's date
 uv run progress             # update README progress
