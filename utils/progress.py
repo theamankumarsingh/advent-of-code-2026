@@ -27,12 +27,15 @@ README = ROOT / "README.md"
 PROGRESS_HEADER = "## 📊 Progress Tracker"
 DAILY_HEADER = "## ⭐ Daily Completion Status"
 
+def err(msg: str) -> None:
+    sys.stderr.write(f"\033[93m{msg}\033[0m\n")
+
 def extract_total_days():
     text = README.read_text(encoding="utf-8")
 
     m = re.search(r"\*\*\s*(\d+)\s+Days\s*\*\*", text)
     if not m:
-        print("ERROR: Could not find pattern '**<N> Days**' in README.")
+        err("Could not find pattern '**<N> Days**' in README.")
         sys.exit(1)
 
     return int(m.group(1))
@@ -82,7 +85,7 @@ def render_table(days):
 
 def extract_section(text, header):
     if header not in text:
-        print(f"ERROR: Heading '{header}' not found in README.")
+        err(f"Heading '{header}' not found in README.")
         sys.exit(1)
 
     before, after = text.split(header, 1)
@@ -96,7 +99,7 @@ def extract_section(text, header):
             break
 
     if idx is None:
-        print(f"ERROR: Could not find next markdown heading after '{header}'.")
+        err(f"Could not find next markdown heading after '{header}'.")
         sys.exit(1)
 
     between = "".join(lines[:idx])

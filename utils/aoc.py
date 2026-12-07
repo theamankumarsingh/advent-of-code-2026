@@ -21,6 +21,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+def err(msg: str) -> None:
+    sys.stderr.write(f"\033[93m{msg}\033[0m\n")
 
 def main() -> None:
     script_dir = Path(__file__).resolve().parent
@@ -49,25 +51,25 @@ def main() -> None:
     elif len(sys.argv) >= 3:
         day, part = sys.argv[1], sys.argv[2]
     else:
-        print("ERROR: Invalid argument format.", file=sys.stderr)
+        err("Invalid argument format.")
         print(file=sys.stderr)
         print(__doc__, file=sys.stderr)
         sys.exit(1)
 
     if not (day.isdigit() and part.isdigit()):
-        print("ERROR: DAY and PART must be numbers.", file=sys.stderr)
+        err("DAY and PART must be numbers.")
         sys.exit(2)
 
     day_n, part_n = int(day), int(part)
 
     if not (1 <= day_n <= 31 and 1 <= part_n <= 2):
-        print("ERROR: DAY must be 1..31 and PART must be 1 or 2.", file=sys.stderr)
+        err("DAY must be 1..31 and PART must be 1 or 2.")
         sys.exit(2)
 
     script_path = repo_root / f"Day {day_n}" / f"{day_n}-{part_n}.py"
 
     if not script_path.exists():
-        print(f"ERROR: Script {day_n}-{part_n}.py not found.", file=sys.stderr)
+        err(f"Script {day_n}-{part_n}.py not found.")
         sys.exit(3)
 
     cmd = [sys.executable, str(script_path)]

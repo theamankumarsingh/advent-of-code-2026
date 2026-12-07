@@ -44,6 +44,9 @@ if __name__ == '__main__':
     print(solve(read_input()))
 """
 
+def err(msg: str) -> None:
+    sys.stderr.write(f"\033[93m{msg}\033[0m\n")
+
 def make_day(n: int) -> int:
     if not (1 <= n <= 31):
         raise ValueError("day must be 1..31")
@@ -87,7 +90,7 @@ def parse_arg():
     try:
         return int(sys.argv[1])
     except ValueError:
-        print("Argument must be an integer 1..31", file=sys.stderr)
+        err("Argument must be an integer 1..31")
         sys.exit(2)
 
 def main():
