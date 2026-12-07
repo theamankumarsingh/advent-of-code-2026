@@ -49,20 +49,17 @@ def err(msg: str) -> None:
 
 def make_day(n: int) -> int:
     if not (1 <= n <= 31):
-        raise ValueError("day must be 1..31")
+        err("Day must be between 1 and 31 (inclusive).")
+        sys.exit(2)
 
     d = BASE / f"Day {n}"
     d.mkdir(parents=True, exist_ok=True)
-    created = 0
+    created = []
+    skipped = []
 
-    p_input = d / f"{n}-input.txt"
     p1 = d / f"{n}-1.py"
     p2 = d / f"{n}-2.py"
-
-    # Create empty input file (if missing)
-    if not p_input.exists():
-        p_input.touch()
-        created += 1
+    p_input = d / f"{n}-input.txt"
 
     # Part 1 (create if missing)
     if not p1.exists():
@@ -71,7 +68,9 @@ def make_day(n: int) -> int:
             p1.chmod(0o755)
         except Exception:
             pass
-        created += 1
+        created.append(p1)
+    else:
+        skipped.append(p1)
 
     # Part 2 (create if missing)
     if not p2.exists():
@@ -80,9 +79,18 @@ def make_day(n: int) -> int:
             p2.chmod(0o755)
         except Exception:
             pass
-        created += 1
+        created.append(p2)
+    else:
+        skipped.append(p2)
 
-    return created
+    # Create empty input file (if missing)
+    if not p_input.exists():
+        p_input.touch()
+        created.append(p_input)
+    else:
+        skipped.append(p_input)
+
+    return created, skipped
 
 def parse_arg():
     if len(sys.argv) <= 1:
@@ -90,19 +98,20 @@ def parse_arg():
     try:
         return int(sys.argv[1])
     except ValueError:
-        err("Argument must be an integer 1..31")
+        err("Argument must be an between integer 1 and 31 (inclusive).")
         sys.exit(2)
 
 def main():
     arg = parse_arg()
     today = datetime.now(tz=ZoneInfo("America/New_York"))
     day = arg if arg is not None else today.day
-    created = make_day(day)
+    created, skipped = make_day(day)
 
-    if created:
-        print(f"Created {created} file(s) for Day {day}")
-    else:
-        print(f"Day {day} already exists")
+    for p in created:
+        print(p.relative_to(BASE))
+
+    for p in skipped:
+        err(f"{p.relative_to(BASE)} already exists.")
 
 if __name__ == '__main__':
     main()
