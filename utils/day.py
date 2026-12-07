@@ -16,10 +16,13 @@ Creates (if missing):
     N-input.txt
     N-1.py
     N-2.py
+
+Uses America/New_York timezone.
 """
 
 from pathlib import Path
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import sys
 
 BASE = Path(__file__).resolve().parent.parent
@@ -89,7 +92,8 @@ def parse_arg():
 
 def main():
     arg = parse_arg()
-    day = arg if arg is not None else datetime.now().day
+    today = datetime.now(tz=ZoneInfo("America/New_York"))
+    day = arg if arg is not None else today.day
     created = make_day(day)
 
     if created:
