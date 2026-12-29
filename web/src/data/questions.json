@@ -1,0 +1,1285 @@
+{
+  "schemaVersion": 1,
+  "days": [
+    {
+      "day": 1,
+      "title": "Dusty Shed",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "\"So, you know how we've been having such bad weather?\" The Elf's hat is almost blown off her head as she leads you further into the outskirts of the North Pole complex. \"The planes haven't been able to fly for a while, which means we're getting quite low on supplies. If we don't get new parts soon, we won't have time to make all the presents for Christmas!\""
+            },
+            {
+              "type": "p",
+              "text": "She leads you around a corner and toward a building you've never been inside. \"Of course, we haven't always used planes.\" You almost trip over a long piece of metal as she slowly pushes open a rusty door on the side of the building. It takes your vision a few moments to adjust to the darkness; at first, all you can make out is dust and cobwebs."
+            },
+            {
+              "type": "p",
+              "text": "\"That brings us to our backup plan.\" You finally manage to resolve the large machine in the middle of the room: it's a giant Christmas train! Elves are hurriedly cleaning, organizing, loading, and otherwise preparing the train for immediate departure."
+            },
+            {
+              "type": "p",
+              "text": "The Elf carefully leads you through the chaos. \"There's an old rail network that reaches enough of the important facilities near here to get us what we need, if you're quick.\" Clearly, the Elves have already decided that you will be going on this mission."
+            },
+            {
+              "type": "p",
+              "text": "To save Christmas, the Elves need you to return with the supplies they need by December 12th."
+            },
+            {
+              "type": "p",
+              "text": "Collect stars by solving puzzles. Two puzzles will be made available on each day; the second puzzle is unlocked when you complete the first. Each puzzle grants one star. Good luck!"
+            },
+            {
+              "type": "p",
+              "text": "There are only six more types of things that the Elves need to find and load on the train before it can depart. All of the crates, tanks, boxes, and bins are labeled with the ID number of the type of thing they contain; the Elves have even found a list of each container's ID number (your puzzle input) for you to reference."
+            },
+            {
+              "type": "p",
+              "text": "Unfortunately, although there was clearly a careful inventory management system at work here once, those records seem to have been lost, and so nobody remembers what each ID actually means."
+            },
+            {
+              "type": "p",
+              "text": "You approach a group of Elves searching for the contraptions, gizmos, and apparatuses. They have had no luck searching through the hundreds of crates, but one of the Elves seems to recall that they used to have a lot of apparatuses and gizmos and contraptions."
+            },
+            {
+              "type": "p",
+              "text": "Maybe there's a faster way to find what they're looking for: identify the three most common IDs in the list. For example:"
+            },
+            {
+              "type": "pre",
+              "text": "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76"
+            },
+            {
+              "type": "p",
+              "text": "In this list, the three most common IDs are 76, 57, and 43. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives 186276.)"
+            },
+            {
+              "type": "p",
+              "text": "Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "That worked perfectly! The Elves quickly locate all the contraptions, apparatuses, and gizmos they need."
+            },
+            {
+              "type": "p",
+              "text": "While they're loaded onto the train, you go to help the Elves looking for the remaining three types of things they need: thingamabobs, thingamajigs, and screws. One of the Elves vaguely recalls her grandfather complaining about how he had to walk all the way across the shed every time he needed a thingamajig, thingamabob, or a screw, since there were always so few containers of each."
+            },
+            {
+              "type": "p",
+              "text": "This time, you'll need to identify the three least common IDs in the list. In the example list above, the three least common IDs are 45, 78, and 55; these multiply together to produce 193050."
+            },
+            {
+              "type": "p",
+              "text": "Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Fulminating Farmland",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "You ride the train to its first stop: a large farm surrounded by fields. The Elves explain that you're not actually here for anything the farm grows; apparently, this farm also collects thunder from passing storms. This explains the surprisingly rumbly crates being loaded onto the train."
+            },
+            {
+              "type": "p",
+              "text": "In an attempt to distance yourself from the noise, you take a walk and explore some of the farm. After a few minutes, you come across some Elves tinkering with an interesting-looking robot."
+            },
+            {
+              "type": "p",
+              "text": "From a brief conversation, you learn that the robot's job is to follow a long series of colorful waypoints, automatically watering, fertilizing, and weeding as it travels. The Elves are trying to figure out how far the robot's current program will take it."
+            },
+            {
+              "type": "p",
+              "text": "The waypoints appear in a repeating pattern of six colors: red (r), orange (o), yellow (y), green (g), blue (b), and violet (v). The robot starts at a red waypoint. So, the first few waypoints look like this:"
+            },
+            {
+              "type": "p",
+              "text": "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv..."
+            },
+            {
+              "type": "p",
+              "text": "The robot has a program (your puzzle input) which tells it which color of waypoint to go to next. The robot always goes to the very next waypoint of the indicated color. So, if the robot were at a red waypoint, an instruction of o would cause it to travel a distance of 1 (to the waypoint directly in front of it), while an instruction of r would cause it to travel a distance of 6 before it found the next red waypoint."
+            },
+            {
+              "type": "p",
+              "text": "For example, using ^ to mark the robot's current position, suppose the robot had a program of obbvb:"
+            },
+            {
+              "type": "pre",
+              "text": "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv\n^ initial robot position"
+            },
+            {
+              "type": "pre",
+              "text": "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv\n ^ robot travels distance 1 to next orange waypoint"
+            },
+            {
+              "type": "pre",
+              "text": "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv\n    ^ robot travels distance 3 to next blue waypoint"
+            },
+            {
+              "type": "pre",
+              "text": "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv\n          ^ robot travels distance 6 to next blue waypoint"
+            },
+            {
+              "type": "pre",
+              "text": "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv\n           ^ robot travels distance 1 to next violet waypoint"
+            },
+            {
+              "type": "pre",
+              "text": "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv\n                ^ robot travels distance 5 to next blue waypoint"
+            },
+            {
+              "type": "p",
+              "text": "After these instructions, the robot has traveled a total distance of 16."
+            },
+            {
+              "type": "p",
+              "text": "Here are a few more examples:"
+            },
+            {
+              "type": "pre",
+              "text": "A robot with program roygbv would travel a total distance of 11.\nA robot with program vbgyor would travel a total distance of 30.\nA robot with program vvvvvv would travel a total distance of 35."
+            },
+            {
+              "type": "p",
+              "text": "However, the robot's actual program is much longer. Starting at a red waypoint, what distance would the program cause the robot to travel?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Unfortunately, you've confirmed the Elves' suspicions: this program simply won't take the robot far enough."
+            },
+            {
+              "type": "p",
+              "text": "The Elves would just give the robot a longer program, but some of the keys on their keyboard are broken, so they can't type the letters they need. The only thing they can do is rearrange the colors in the existing program."
+            },
+            {
+              "type": "p",
+              "text": "However, they do know a trick for making the robot travel long distances. Whenever the robot is about to move, it should always get the instruction that would cause it to move the furthest. So, if the robot is at an orange waypoint, it would be best if the robot's next instruction were o (for distance 6); if there aren't any o instructions left, the next-best instruction would be r (for distance 5), and so on."
+            },
+            {
+              "type": "p",
+              "text": "So, your job is to rearrange the colors in the robot's program so that each color causes the robot to move as far as possible. For example, suppose the robot had an initial program of rybryb:"
+            },
+            {
+              "type": "pre",
+              "text": "The robot starts at a red waypoint.\nThe first instruction in the rearranged program could be r (distance 6), y (distance 2), or b (distance 4), so the first instruction should be r.\nThe next instruction could again be r (distance 6), y (distance 2), or b (distance 4), so the next instruction should be r.\nNext, there are no more r instructions left to use; the options are y (distance 2) or b (distance 4). So, the next instruction should be b.\nNow, the options are b (distance 6) or y (distance 4), so the next instruction should again be b.\nFinally, the only instructions left are all y, so the last two instructions will both be y (distance 4, then distance 6)."
+            },
+            {
+              "type": "p",
+              "text": "So, the program rybryb could be rearranged into rrbbyy, giving a total distance of 32."
+            },
+            {
+              "type": "p",
+              "text": "Here are a few more examples:"
+            },
+            {
+              "type": "pre",
+              "text": "The program vrvbvg could be rearranged into rvvvbg, a total distance of 33.\nThe program groovyyoyo could be rearranged for a total distance of 55.\nThe program roygbvroygbvroygbv could be rearranged for a total distance of 103."
+            },
+            {
+              "type": "p",
+              "text": "Use the Elves' trick to rearrange the instructions in the program. Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Foggy Forest",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The train comes to a stop in a large, misty forest. The Elves are here for petrichor, and they need the highest quality petrichor possible. The best petrichor comes from natural forests, but the Elves are having trouble remembering whether this part of the forest is natural or artificial."
+            },
+            {
+              "type": "p",
+              "text": "The local afforestation protocols call for trees in artificial forests to be somewhat evenly spaced, causing them to sometimes appear in predictable arrangements. Even if the forest has been left unattended for a while, these predictable arrangements can sometimes still be detected."
+            },
+            {
+              "type": "p",
+              "text": "That's where you come in. The Elves hand you a map of all of the trees in the area (your puzzle input)."
+            },
+            {
+              "type": "p",
+              "text": "The map is a grid where each position either contains a tree (#) or just ground (.). Your job is to count the number of times that four trees occur exactly at the four corners of a grid-aligned square."
+            },
+            {
+              "type": "p",
+              "text": "For example, each of these small maps contains one square:"
+            },
+            {
+              "type": "pre",
+              "text": "#...#\n.....\n.....\n.....\n#...#"
+            },
+            {
+              "type": "pre",
+              "text": ".#..#\n.....\n.....\n.#..#\n....."
+            },
+            {
+              "type": "pre",
+              "text": ".....\n.....\n.##..\n.##..\n....."
+            },
+            {
+              "type": "pre",
+              "text": "#.###\n.##.#\n##.##\n.#.#.\n.##.#"
+            },
+            {
+              "type": "p",
+              "text": "These maps each contain two squares:"
+            },
+            {
+              "type": "pre",
+              "text": "#..#\n.##.\n.##.\n#..#"
+            },
+            {
+              "type": "pre",
+              "text": "#...#\n.....\n..#.#\n.....\n#.#.#"
+            },
+            {
+              "type": "pre",
+              "text": "#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#"
+            },
+            {
+              "type": "pre",
+              "text": ".##..\n.##.#\n.....\n#.##.\n..##."
+            },
+            {
+              "type": "p",
+              "text": "This map contains 5 squares (four small and one large):"
+            },
+            {
+              "type": "pre",
+              "text": "#.#.#\n.....\n#.#.#\n.....\n#.#.#"
+            },
+            {
+              "type": "p",
+              "text": "This map contains 30 squares:"
+            },
+            {
+              "type": "pre",
+              "text": "#####\n#####\n#####\n#####\n#####"
+            },
+            {
+              "type": "p",
+              "text": "Analyze your map of all the trees in the area. How many squares does the map contain?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "As you're finishing your analysis, one of the Elves points out that the local afforestation protocols don't actually require that the trees be planted in a grid-aligned way. The resulting squares might be rotated!"
+            },
+            {
+              "type": "p",
+              "text": "Your job is once again to count squares, but now, you'll need to include squares at any rotation. For example, these maps each contain one square:"
+            },
+            {
+              "type": "pre",
+              "text": "#...#\n.....\n.....\n.....\n#...#"
+            },
+            {
+              "type": "pre",
+              "text": ".#...\n....#\n.....\n#....\n...#."
+            },
+            {
+              "type": "pre",
+              "text": "..#..\n.....\n#...#\n.....\n..#.."
+            },
+            {
+              "type": "pre",
+              "text": "....#..\n.......\n#......\n.......\n......#\n.......\n..#...."
+            },
+            {
+              "type": "p",
+              "text": "These maps each contain 6 squares (four small squares, a medium square, and a large square):"
+            },
+            {
+              "type": "pre",
+              "text": "#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#"
+            },
+            {
+              "type": "pre",
+              "text": "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#.."
+            },
+            {
+              "type": "p",
+              "text": "This map contains 5 squares:"
+            },
+            {
+              "type": "pre",
+              "text": "#.###\n.##.#\n##.##\n.#.#.\n.##.#"
+            },
+            {
+              "type": "p",
+              "text": "This map contains 196 squares:"
+            },
+            {
+              "type": "pre",
+              "text": "#######\n#######\n#######\n#######\n#######\n#######\n#######"
+            },
+            {
+              "type": "p",
+              "text": "Analyze your map again. Allowing for rotated squares, how many squares does the map contain?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Perilous Pier",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The ever-growing train slowly rolls to a stop near an array of shipping containers at the top secret North Pole port. Although these containers surely hold many useful things, the Elves are specifically looking for a shipment of parabolas."
+            },
+            {
+              "type": "p",
+              "text": "The shipping containers are normally well-organized, but things have fallen into mild disarray due to the recent weather. Even the barcodes on the shipping containers have been too damaged to read clearly!"
+            },
+            {
+              "type": "p",
+              "text": "You'll need to repair the shipping container barcodes before you can track down the parabolas. You go to make a list of all of the existing barcodes, but one of the Elves seems to have anticipated this situation and has already put together the list (your puzzle input) for you."
+            },
+            {
+              "type": "p",
+              "text": "Each line of text in the list represents a single barcode. Barcodes consist of an ordered list of any of six colors: red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)."
+            },
+            {
+              "type": "p",
+              "text": "However, none of the barcodes are in good condition, and parts of the barcodes can't be read at all; whenever a color can't be determined, a question mark (?) is given instead."
+            },
+            {
+              "type": "p",
+              "text": "For example:"
+            },
+            {
+              "type": "pre",
+              "text": "rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???"
+            },
+            {
+              "type": "p",
+              "text": "Because of the damage, all of the barcodes need to be reprinted. There is a barcode printer available, but it costs money to use due to a licensing agreement nobody can quite remember."
+            },
+            {
+              "type": "p",
+              "text": "Strangely, the barcode printer charges money per instruction and not based on the length of the barcode being printed. Each instruction consists of a single color, and once you push \"print\", it will repeat that list of instructions until it has produced a barcode of the desired length. (Once a barcode is printed, the printer's memory is cleared automatically, so you can't reuse instructions between barcodes.)"
+            },
+            {
+              "type": "p",
+              "text": "So, to produce the barcode rgbrgbrgbr, you could provide the printer with the instructions rgbrgbrgbr, but that would be more expensive than necessary. Instead, you'll need to give it the shortest sequence of instructions possible. If you provide the printer with merely rgb, then it will repeat that sequence until the correct length is reached, producing exactly the desired output of rgbrgbrgbr (the final gb or any future rgbs are cut off automatically). So, the fewest instructions you could give the barcode printer to produce rgbrgbrgbr is 3."
+            },
+            {
+              "type": "p",
+              "text": "The next barcode, ?rv, contains an illegible color. These colors probably weren't important anyway, so you can have the barcode printer produce any color you like in those positions. So, while instructions like orv would cause the barcode to produce output matching the two known colors in the correct positions, you can be more efficient; the instructions vr would cost only 2 and produce the barcode vrv (cutting off the next rvrvrvr...), matching all of the known colors in the barcode you're trying to replace."
+            },
+            {
+              "type": "p",
+              "text": "The barcode o??v???y requires a minimum of five instructions to reproduce, such as ovyvo. These instructions would cause the barcode printer to produce ovyvoovy."
+            },
+            {
+              "type": "p",
+              "text": "The barcode ??bg?v?? requires a minimum of four instructions; one way to do this is with bvbg, producing bvbgbvbg."
+            },
+            {
+              "type": "p",
+              "text": "The barcode ??b????? requires a minimum of one instruction, b, which produces bbbbbbbb."
+            },
+            {
+              "type": "p",
+              "text": "The fully-illegible barcode ??? can be replaced by sending the printer any instructions, so the minimum number of required instructions is one (like, for example, r, which would produce rrr)."
+            },
+            {
+              "type": "p",
+              "text": "So, in this example, the total number of instructions required to produce every barcode is 16 (3 + 2 + 5 + 4 + 1 + 1)."
+            },
+            {
+              "type": "p",
+              "text": "Figure out the fewest number of instructions required to reprint each barcode in the list. What is the total number of required instructions?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "You give the Elves the barcode printer instructions, but there seems to have been a miscommunication. That document they gave you wasn't a list of barcodes - it was one barcode. They aren't sure how all the random newlines got in there."
+            },
+            {
+              "type": "p",
+              "text": "Start by removing all of the newlines in your document; this will leave you with the actual, very long barcode that needs reprinting. For example, suppose you were originally given this document:"
+            },
+            {
+              "type": "pre",
+              "text": "rro??\n?g\n?g???\n??r?????\n??g?\n??\nyy?v?o\n???v\nb?g??\n?y??v?or\n????r?o\n??\n?????\n?r??v?r"
+            },
+            {
+              "type": "p",
+              "text": "Removing the extra whitespace leaves you with this long barcode:"
+            },
+            {
+              "type": "p",
+              "text": "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+            },
+            {
+              "type": "p",
+              "text": "You still need to find the shortest sequence of instructions which causes the printer to eventually produce the barcode. In this example, this requires a minimum of 16 instructions, such as rrovbrgogryybvro."
+            },
+            {
+              "type": "p",
+              "text": "What is the fewest number of instructions required to reprint the single giant barcode?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Rhythmic Factory",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "You leave the mountains of shipping containers and turn the corner to arrive at some kind of large manufacturing facility. Although the facility produces a vast assortment of useful components, what you're here for today is multiple large tanks of magic smoke."
+            },
+            {
+              "type": "p",
+              "text": "The Elves don't need any help loading the magic smoke onto the train, so you spend a few minutes exploring the interesting machines in the facility. In one room, a group of Elves is struggling to operate what appears to be a normal microwave."
+            },
+            {
+              "type": "p",
+              "text": "As you approach, you discover that the Elves are just trying to figure out how to input the appropriate cook time for their lunch. Once you're close enough to read the button labels, you immediately realize the problem: this isn't actually a normal microwave at all. It's a fancy microwave."
+            },
+            {
+              "type": "p",
+              "text": "Fancy microwaves are similar to normal microwaves. They have a screen which can display digits, and they have buttons that let you input the cook time. However, one important difference is that fancy microwaves have unusual buttons (for optimized product experience ergonomics, apparently)."
+            },
+            {
+              "type": "p",
+              "text": "The screen initially displays the value 0. The available buttons (your puzzle input) might be any of the following, where A and B are placeholders for numbers:"
+            },
+            {
+              "type": "pre",
+              "text": "[A]: When pressed, appends A to the displayed value. (If the displayed value was 0, it is replaced with A instead.) So, if the screen currently shows 0, pushing [3] once would change the value to 3, and pushing it a second time would change the value to 33.\n[*A]: When pressed, multiplies the displayed value by A. If the screen currently shows 0, pushing [*11] once would leave the value as 0; if the screen currently shows 123, pushing [*11] would change the value to 1353.\n[/A]: When pressed, divides the displayed value by A, rounded down. If the screen currently shows 118, pushing [/7] would change the value to 16; pushing [/7] again would change the value to 2.\n[A->B]: When pressed, replaces all instances of A in the displayed value with B. If the screen currently shows 101, pushing [1->8] would change the value to 808. If the screen currently shows 0, pushing [0->8] would change the value to 8.\n[oct]: When pressed, replaces the displayed value with the digits of its octal representation. If the screen currently shows 123, pushing [oct] would change the value to 173; pushing [oct] a second time would change the value to 255.\n[bksp]: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes 0 instead.) If the screen currently shows 26, pushing [bksp] would change the value to 2; pushing [bksp] a second time would change the value to 0, and pushing [bksp] again would leave the value as 0."
+            },
+            {
+              "type": "p",
+              "text": "Rather than call you every time they want to cook something in the microwave, the Elves would like to know every number that they can reach with at most three button presses (starting from the screen displaying 0)."
+            },
+            {
+              "type": "p",
+              "text": "For example, suppose the fancy microwave had these buttons:"
+            },
+            {
+              "type": "p",
+              "text": "[9] [*9] [/2] [1->9] [oct] [bksp]"
+            },
+            {
+              "type": "p",
+              "text": "Starting from 0, you could obtain the following numbers with at most three button presses (where each number is followed by an example method to obtain it):"
+            },
+            {
+              "type": "pre",
+              "text": "0: (no buttons pushed)\n1: [9][oct][bksp]\n2: [9][/2][/2]\n4: [9][/2]\n5: [9][oct][/2]\n8: [9][*9][bksp]\n9: [9]\n11: [9][oct]\n13: [9][oct][oct]\n36: [9][/2][*9]\n40: [9][*9][/2]\n49: [9][9][/2]\n81: [9][*9]\n89: [9][*9][1->9]\n99: [9][9]\n119: [9][oct][9]\n121: [9][*9][oct]\n143: [9][9][oct]\n729: [9][*9][*9]\n819: [9][*9][9]\n891: [9][9][*9]\n999: [9][9][9]"
+            },
+            {
+              "type": "p",
+              "text": "The sum of all of these numbers (counting each distinct number only once) is 4268."
+            },
+            {
+              "type": "p",
+              "text": "Considering just the buttons on the Elves' fancy microwave, what is the sum of every number reachable in at most three button presses?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Sometimes, when their code is compiling, the Elves have time for more than three button presses. They'd like to know every number they can make using the buttons on the fancy microwave."
+            },
+            {
+              "type": "p",
+              "text": "Of course, even fancy microwaves have limits, regardless of what the fancy salespeople want you to believe. In this case, the fancy microwave's screen can only display at most four digits. As a safety feature, if a button would cause the value displayed by the screen to exceed four digits, that button instead does nothing."
+            },
+            {
+              "type": "p",
+              "text": "So, if the displayed value were 4096, pushing [*2] would change the value to 8192. However, pushing [*2] while the screen shows 8192 would have no effect, leaving the displayed value as 8192."
+            },
+            {
+              "type": "p",
+              "text": "Consider the above example again. Starting from 0, you could obtain many different numbers with any number of button presses. The sum of every distinct number you could obtain is 35332647."
+            },
+            {
+              "type": "p",
+              "text": "What is the sum of every number reachable in any number of button presses?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Obscured Airfield",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Visibility from the storms is so bad that you don't even notice the towering control tower until you're almost right next to it. Although there haven't been any planes in or out recently, an entire delivery of pixie dust is still here from one of the last planes that made it in. Since it's not a very safe substance to handle, the Elves shoo you away while they transfer it to the train."
+            },
+            {
+              "type": "p",
+              "text": "Because no planes are flying, the airfield staff are taking this opportunity to install a completely new airfield lighting system. The lighting system is a large, square grid of lights; each light is connected to the orthogonally (not diagonally) adjacent lights by wires."
+            },
+            {
+              "type": "p",
+              "text": "There's just one problem: the lighting system is currently all tangled up, and the Elves are having trouble untangling it. Fortunately, it comes with an instruction manual (your puzzle input) which describes which lights are connected to which other lights."
+            },
+            {
+              "type": "p",
+              "text": "For example, suppose you had the following instruction manual:"
+            },
+            {
+              "type": "pre",
+              "text": "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3"
+            },
+            {
+              "type": "p",
+              "text": "Each line of text contains the ID of a light, a dash, and then a comma-separated list of other light IDs that the first light is connected to. So, the line 7-8 means \"light 7 is connected to light 8\", while the line 5-7,6,2 means \"light 5 is connected to light 7, light 6, and light 2\" (but says nothing about whether lights 7, 6, or 2 are connected with each other). Connections aren't directional; 1-2 means the same thing as 2-1."
+            },
+            {
+              "type": "p",
+              "text": "Visually, the above example unfolds into the following shape:"
+            },
+            {
+              "type": "pre",
+              "text": "4--9--2\n|  |  |\n1--6--5\n|  |  |\n3--8--7"
+            },
+            {
+              "type": "p",
+              "text": "To begin, the Elves would like to know the ID of the light which is exactly in the middle of the grid. In the above example, the ID of the light in the middle of the grid is 6."
+            },
+            {
+              "type": "p",
+              "text": "Analyze the wire connections described in the instruction manual. What is the ID of the light which is exactly in the middle of the grid?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Based on your analysis, the Elves start to untangle the giant grid of lights and wires. Directly connected lights are all the same distance apart, and the wires neatly form squares with lights at the corners. However, they quickly realize a new problem: they don't know the correct orientation for the grid!"
+            },
+            {
+              "type": "p",
+              "text": "Fortunately, the lighting system also comes with a method that can be used to set up the grid in exactly the correct orientation by putting the lights with IDs 1, 2, and 3 at specific coordinates:"
+            },
+            {
+              "type": "pre",
+              "text": "The light with ID 1 goes at coordinates 47,30.\nThe light with ID 2 goes at coordinates 29,59.\nThe light with ID 3 goes at coordinates 56,35."
+            },
+            {
+              "type": "p",
+              "text": "After flipping and rotating the grid appropriately to line up those lights at the necessary positions, the lighting system is correctly oriented."
+            },
+            {
+              "type": "p",
+              "text": "In the above example, if you were to instead place the light with ID 1 at 11,20, place the light with ID 2 at 10,22, and place the light with ID 3 at 12,20, then the light with ID 7 would end up at coordinates 12,22. (This example uses much smaller coordinates for light IDs 1, 2, and 3 because it unfolds into a much smaller shape than your actual input. Your actual input should use the three coordinates in the list above.)"
+            },
+            {
+              "type": "p",
+              "text": "Once the lighting system is correctly positioned, what are the coordinates of the light with ID 2026?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Lava Flows",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The Elves bring the train to a stop at the base of a large volcano. An entire barrel of quantum uncertainty has been buried here under the ash and volcanic rock for security reasons."
+            },
+            {
+              "type": "p",
+              "text": "For additional security reasons (and definitely not just because the Elf responsible for bringing the shovel forgot to bring the shovel), the Elves didn't bring the shovel."
+            },
+            {
+              "type": "p",
+              "text": "Fortunately, there is an emergency backup shovel nearby, which can be found by following the very convenient emergency backup shovel location instructions (your puzzle input) that one of the Elves keeps taped to the inside of his hat at all times."
+            },
+            {
+              "type": "p",
+              "text": "The location instructions describe a set of 2D locations, each named by a unique sequence of capital letters. The locations are described in the following ways:"
+            },
+            {
+              "type": "pre",
+              "text": "X is at 123,456 means that location X is at coordinates 123,456.\nY is -2,+8 from X means that location Y's coordinates can be found by starting at location X and then going -2,+8 from there. (So, if X were at 123,456, then Y would be at 121,464.)\nZ is between X and Y means that location Z is exactly halfway between locations X and Y. (So, if X were at 123,456 and Y were at 121,464, then Z would be at 122,460.)"
+            },
+            {
+              "type": "p",
+              "text": "For example:"
+            },
+            {
+              "type": "pre",
+              "text": "A is at 10606,13707\nB is +17,-161 from A\nC is -91,+60 from D\nE is at 10379,13888\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B"
+            },
+            {
+              "type": "p",
+              "text": "You can find the SHOVEL by following the instructions as necessary:"
+            },
+            {
+              "type": "pre",
+              "text": "SHOVEL is between F and C. F is at 9960,13817, but C is unknown.\nC is -91,+60 from D, but the location of D is unknown.\nD is between E (at 10379,13888) and B (unknown).\nB is +17,-161 from A (which is at 10606,13707). So, B must be at 10623,13546.\nNow that B and E are known, D must be exactly halfway between them at 10501,13717.\nThat means C must be at 10410,13777 (-91,+60 from D).\nSince SHOVEL is exactly halfway between F (9960,13817) and C, SHOVEL must be at 10185,13797."
+            },
+            {
+              "type": "p",
+              "text": "So, in this example, the SHOVEL is at 10185,13797."
+            },
+            {
+              "type": "p",
+              "text": "As he hands you the document from the inside of his hat, the Elf warns you to be careful; there are a lot of extra unrelated instructions in there for non-shovel things. What are the coordinates of the SHOVEL?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The Elves excitedly locate the shovel under a pile of excellent metamorphic rocks! Unfortunately, there's another problem."
+            },
+            {
+              "type": "p",
+              "text": "As an even further layer of security, the Elves also don't actually know where the barrel of quantum uncertainty was buried."
+            },
+            {
+              "type": "p",
+              "text": "Fortunately, the Elf who gave you the instructions remembers one important detail: they buried it under a giant X."
+            },
+            {
+              "type": "p",
+              "text": "Check your location instructions again. What are the coordinates of the X?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "title": "Word Pass",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This mountain pass is the only entrance to a large underground neutrino collector, and so the Elves made sure to put a dedicated train station here for easy neutrino transportation."
+            },
+            {
+              "type": "p",
+              "text": "To access the facility, you need to know a special word which acts as the password for the pass. The pass password word used to be too easy to guess, so now the Elves instead generate it anticryptographically from a seed and some parameters (your puzzle input). Once generated, you can pass the pass password word challenge by passing the pass password word to the pass facility warden."
+            },
+            {
+              "type": "p",
+              "text": "The seed is a small string of letters that act as the starting point for the string extension algorithm. The algorithm lets you generate a much longer string of letters from the seed. The parameters tell you which letters in the much longer string are the actual password."
+            },
+            {
+              "type": "p",
+              "text": "The algorithm extends the seed into a much longer string over a series of steps. Each step takes the string from the previous step as input and produces a new, longer string. (On step 1, there is no previous step, and so its input is the seed.)"
+            },
+            {
+              "type": "p",
+              "text": "On each step N (starting with N=1), find the N letters that start from the Nth letter in the string, and copy those letters in the reverse order to the end of the string. So, step 1 would use just the first letter of the string, step 2 would use the 2 letters starting with the 2nd letter in the string, step 3 would use the 3 letters starting with the 3rd letter in the string, and so on."
+            },
+            {
+              "type": "p",
+              "text": "For example, suppose you had the following situation:"
+            },
+            {
+              "type": "pre",
+              "text": "Seed: abcde\nPassword start: 60\nPassword length: 8"
+            },
+            {
+              "type": "p",
+              "text": "First, use the algorithm to extend the seed until it is long enough to contain the password. In this diagram, ^ points at the letters that are about to be copied, and v points at where those letters ended up (in reverse order) after that step completed:"
+            },
+            {
+              "type": "pre",
+              "text": "Step 1:\nabcde\n^    v\nabcdea"
+            },
+            {
+              "type": "pre",
+              "text": "Step 2:\nabcdea\n ^^   vv\nabcdeacb"
+            },
+            {
+              "type": "pre",
+              "text": "Step 3:\nabcdeacb\n  ^^^   vvv\nabcdeacbedc"
+            },
+            {
+              "type": "pre",
+              "text": "Step 4:\nabcdeacbedc\n   ^^^^    vvvv\nabcdeacbedccaed"
+            },
+            {
+              "type": "pre",
+              "text": "Step 5:\nabcdeacbedccaed\n    ^^^^^      vvvvv\nabcdeacbedccaedebcae"
+            },
+            {
+              "type": "pre",
+              "text": "Step 6:\nabcdeacbedccaedebcae\n     ^^^^^^         vvvvvv\nabcdeacbedccaedebcaecdebca"
+            },
+            {
+              "type": "pre",
+              "text": "Step 7:\nabcdeacbedccaedebcaecdebca\n      ^^^^^^^             vvvvvvv\nabcdeacbedccaedebcaecdebcaaccdebc"
+            },
+            {
+              "type": "pre",
+              "text": "Step 8:\nabcdeacbedccaedebcaecdebcaaccdebc\n       ^^^^^^^^                  vvvvvvvv\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdeb"
+            },
+            {
+              "type": "pre",
+              "text": "Step 9:\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdeb\n        ^^^^^^^^^                        vvvvvvvvv\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccde"
+            },
+            {
+              "type": "pre",
+              "text": "Step 10:\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccde\n         ^^^^^^^^^^                               vvvvvvvvvv\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd"
+            },
+            {
+              "type": "pre",
+              "text": "Step 11:\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd\n          ^^^^^^^^^^^                                       vvvvvvvvvvv\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc"
+            },
+            {
+              "type": "p",
+              "text": "Once the string is long enough to contain the password, it can be read from the string based on the \"Password start\" and \"Password length\" parameters:"
+            },
+            {
+              "type": "pre",
+              "text": "Password starting at 60th letter, 8 letters long:\nabcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc\n                                                           ^^^^^^^^"
+            },
+            {
+              "type": "p",
+              "text": "So, in this example, the password is dceacbed."
+            },
+            {
+              "type": "p",
+              "text": "Using the seed, password start, and password length given to you by the Elves, what is the password?"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The pass facility warden says the pass password word does not pass. The Elves look worried for a moment, but then realize they forgot to tell you about a recent change to the security protocol:"
+            },
+            {
+              "type": "p",
+              "text": "You need to add 100000000000000 to the \"Password start\" value."
+            },
+            {
+              "type": "p",
+              "text": "So, using the same example as before:"
+            },
+            {
+              "type": "pre",
+              "text": "Seed: abcde\nPassword start: 60\nPassword length: 8"
+            },
+            {
+              "type": "p",
+              "text": "The actual password start value you would need to use in this example is 100000000000060. After running the string extension algorithm a bit longer, you can find the correct password in the extended string by looking at the 8 letters starting with the 100000000000060th letter: edebcaac."
+            },
+            {
+              "type": "p",
+              "text": "Add 100000000000000 to your password start. What is the new password?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "title": "Peaceful Parlor",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The Elves don't actually need a shipment of anything from this ice cream parlor. They just wanted to stop for ice cream."
+            },
+            {
+              "type": "p",
+              "text": "You all head inside and start to order when the staff there politely inform you that their soft serve machine is currently broken. Seeing the look of dismay on the Elves' faces, you sigh and ask for a screwdriver."
+            },
+            {
+              "type": "p",
+              "text": "The inside of the machine is a tangled mess of wires. You locate the mainboard and discover that something has damaged most of the traces! The side with all the components seems fine, so you make a quick sketch of the damaged side (your puzzle input)."
+            },
+            {
+              "type": "p",
+              "text": "The mainboard uses an unusual design; everything is aligned to a grid. Each position on the grid contains one of the following tiles:"
+            },
+            {
+              "type": "pre",
+              "text": "# is an obstruction; no traces can pass through this tile.\n. is a damaged trace. A trace clearly was supposed to be here, but you can't tell what shape it needs to be.\n| is a vertical trace. It connects to the tiles above and below it.\n- is a horizontal trace. It connects to its left and right.\nThe last four types of tiles are all corner-shaped traces:\n    F connects to the tile below it and the tile to the right.\n    7 connects to the tile below it and the tile to the left.\n    L connects to the tile above it and the tile to the right.\n    J connects to the tile above it and the tile to the left."
+            },
+            {
+              "type": "p",
+              "text": "Every tile on this side of the mainboard is supposed to be either an obstruction or a trace; you just need to figure out what the damaged traces are supposed to be. Fortunately, if you can figure out the traces, the ice cream parlor has a PCB printer you can use to make a replacement mainboard."
+            },
+            {
+              "type": "p",
+              "text": "You aren't sure why, but on this side of the mainboard, traces always seem to connect in exactly two directions. (There are no T-shaped junctions, for example.) With that knowledge, you should be able to work out what some of the damaged traces must be!"
+            },
+            {
+              "type": "p",
+              "text": "For example:"
+            },
+            {
+              "type": "pre",
+              "text": "...#..\n......\nF...F.\nL..7..\n......\n...#.."
+            },
+            {
+              "type": "p",
+              "text": "This mainboard has many damaged traces, but there are a few damaged traces that could only possibly be a single shape. For instance, the top left corner must be an F shape, since there is no trace above it or to its left:"
+            },
+            {
+              "type": "pre",
+              "text": "F..#..\n......\nF...F.\nL..7..\n......\n...#.."
+            },
+            {
+              "type": "p",
+              "text": "Similarly, the damaged trace just left of the topmost obstruction must be a 7 shape, since it can't connect to anything above it, nor can it connect to an obstruction:"
+            },
+            {
+              "type": "pre",
+              "text": "F.7#..\n......\nF...F.\nL..7..\n......\n...#.."
+            },
+            {
+              "type": "p",
+              "text": "Now, there is enough information to deduce the shape of the trace between those two: it must be a - shape, since there are already two adjacent traces connecting to it:"
+            },
+            {
+              "type": "pre",
+              "text": "F-7#..\n......\nF...F.\nL..7..\n......\n...#.."
+            },
+            {
+              "type": "p",
+              "text": "Continuing in this way, deduce the shape of as many of the damaged traces as you can. In this example, you would end up with this:"
+            },
+            {
+              "type": "pre",
+              "text": "F-7#F7\nL.....\nF..JF.\nL..7..\nF.....\nL-J#LJ"
+            },
+            {
+              "type": "p",
+              "text": "The Elves are worried about how long the new mainboard will take to print. Each trace requires a different number of microseconds to print:"
+            },
+            {
+              "type": "pre",
+              "text": "| takes 2 microseconds to print.\n- takes 3 microseconds to print.\nF takes 5 microseconds to print.\n7 takes 7 microseconds to print.\nL takes 11 microseconds to print.\nJ takes 13 microseconds to print."
+            },
+            {
+              "type": "p",
+              "text": "However, these are only the base print times; to find the actual print time of a tile, you need to multiply the base print time by the tile's position factor. The position factor starts at 1; it goes up by 1 for each tile between this tile and the top edge of the board, and it goes up by 1000 for each tile between this tile and the left edge of the board."
+            },
+            {
+              "type": "p",
+              "text": "So, the print time of a tile in the top-left corner would be multiplied by a position factor of 1 (1 + 0 + 0), whereas the print time of a tile in the bottom-right corner of a board which is 26 tiles tall and 3 tiles wide would be multiplied by a position factor of 2026 (1 + 25 + 2000). (If that bottom-right tile were a J shape, it would take a total of 26338 microseconds (13 * 2026) to print that one trace.)"
+            },
+            {
+              "type": "p",
+              "text": "You can estimate how long the new mainboard will take to print by adding up the print time of all of the traces you know about so far. (Don't add any time for obstructions or for damaged traces that you can't deduce the shape of.) In the above example, counting the undamaged traces and the traces that you can deduce must be a specific shape, the total print time would be 290521 microseconds."
+            },
+            {
+              "type": "p",
+              "text": "This tiny mainboard would take 50104 microseconds to print:"
+            },
+            {
+              "type": "pre",
+              "text": "F-7\n|#|\nL-J"
+            },
+            {
+              "type": "p",
+              "text": "This larger mainboard has a lot of damaged traces:"
+            },
+            {
+              "type": "pre",
+              "text": "..........\n.|.F..|...\n..|....-..\n...L.F-..J\nL...#...-.\n.....-...|\n..7#L..|..\n|.........\n..||..-.-.\n.........."
+            },
+            {
+              "type": "p",
+              "text": "After deducing the shapes of as many traces as possible, this resulting mainboard would take 1853455 microseconds to print:"
+            },
+            {
+              "type": "pre",
+              "text": "F7F-.....7\n|||F..|L..\n..||FJL-..\n...LJF-..J\nL..7#L..-7\nF..JF-.F7|\n|F7#L..|||\n|||F...JLJ\n||||..---7\nLJLJL----J"
+            },
+            {
+              "type": "p",
+              "text": "Deduce the shapes of as many damaged traces as you can on the soft serve machine's mainboard. How many microseconds would it take to print a partially-repaired mainboard with as many traces as you can deduce?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "title": "Icy Expanse",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The train comes to rest alongside a large frozen lake. The thick layer of ice makes the lakebed an ideal location for harvesting time crystals, which are absolutely critical for... actually, nobody seems to know what they're for. But you apparently need a lot of them."
+            },
+            {
+              "type": "p",
+              "text": "The time crystals are harvested by groups of robots; to prevent interference, each group of robots is isolated from the others. Before time crystals can be safely collected from a particular group of robots, all of the robots need to be simultaneously safe in specially-shielded shelters."
+            },
+            {
+              "type": "p",
+              "text": "Each robot's area is mildly labyrinthian; after hearing stories of your adventures on Neptune, the Elves have asked if you can help navigate the robots to safety. They would like to minimize the amount of time that the delicate harvesting operations are disrupted."
+            },
+            {
+              "type": "p",
+              "text": "Fortunately, the Elves already have a complete map of the region managed by each group of robots (your puzzle input). Regions are separated by blank lines; each region consists of paths (.), crystals (#), robots (@), and shelters (S). (Robots are shown in their starting position; each robot starts on a path tile.) For example:"
+            },
+            {
+              "type": "pre",
+              "text": "###################\n#@#...#@....#@....#\n#.#.#.#.###.#.#####\n#...#.#.#.#.#.#...#\n#.#####.#.#.#.#.#.#\n#....S#...#S#...#S#\n###################"
+            },
+            {
+              "type": "pre",
+              "text": "#########################\n#@..#.#@....#@..#.#@....#\n#.###.#.#####.#.#.#####.#\n#.....#.#...#.#.#.#.#...#\n#####.#.#.###.###.#.#.###\n#....S#....S#....S#....S#\n#########################"
+            },
+            {
+              "type": "pre",
+              "text": "#########################\n#@..#...#@....#.#@......#\n#.#.#.#.#.#####.#.#.#####\n#.#...#.#.#.....#.#.....#\n#.#######.#.###.#.#####.#\n#...#...#.#...#.#.#...#.#\n#.#.#.###.###.#.#.###.#.#\n#.#....S#.....#S#...#..S#\n#########################"
+            },
+            {
+              "type": "p",
+              "text": "As many times as you need to, you can send any single robot an instruction to move up, down, left, or right. For each region, you need to determine the fewest instructions required to move all robots onto a shelter. Robots may only occupy paths or shelters; they will never move onto crystals, as doing so would disrupt them. Two robots may not simultaneously occupy the same path or shelter."
+            },
+            {
+              "type": "p",
+              "text": "Consider the first region in the above example:"
+            },
+            {
+              "type": "pre",
+              "text": "###################\n#@#...#@....#@....#\n#.#.#.#.###.#.#####\n#...#.#.#.#.#.#...#\n#.#####.#.#.#.#.#.#\n#....S#...#S#...#S#\n###################"
+            },
+            {
+              "type": "p",
+              "text": "This region contains three robots and three shelters. The fewest instructions required to place all three robots in separate shelters is 28; one way to do this is:"
+            },
+            {
+              "type": "pre",
+              "text": "The leftmost robot can move to a shelter in 8 instructions: DDDDRRRR\nThe middle robot can move to a shelter in 8 instructions: RRRRDDDD\nThe last robot can move to a shelter in 12 instructions: DDDDRRUURRDD"
+            },
+            {
+              "type": "p",
+              "text": "The second region contains four robots. The fewest instructions required to place all four robots in shelters is 36."
+            },
+            {
+              "type": "p",
+              "text": "The third region contains three robots. The fewest instructions required to place all three robots in shelters is 48."
+            },
+            {
+              "type": "p",
+              "text": "Due to issues with signal interference, the Elves need to know what you get if you multiply together the minimum instructions required for each region. In this example, this product is 28 * 36 * 48 = 48384."
+            },
+            {
+              "type": "p",
+              "text": "For each region, determine the minimum number of instructions required to move every robot in that region into its own shelter. What do you get if you multiply these values together?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "title": "Sprawling Warehouse",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The Elves bring the train to a stop at a massive storage facility that seems to go on forever. Due to its proximity to the North Pole complex, a vast array of useful things have been staged here. Today, the Elves just need to grab the official North Pole hard copy of pi."
+            },
+            {
+              "type": "p",
+              "text": "You all make your way inside and find the on-duty warehouse manager. He explains that the bad weather recently caused a nearby tree to fall and take out the power lines for the facility. Although they managed to repair the power lines, the brief power outage had given one of the Elves an opportunity to take a walk, during which she found a particularly cool rock. When she brought the rock back, another Elf got a little too excited about it, startling yet another Elf across the warehouse, who spilled his coffee on the only computer old enough to run the warehouse logistics software that tracks where items are located."
+            },
+            {
+              "type": "p",
+              "text": "They do have a backup copy of the warehouse logistics software (your puzzle input), but no computer to run it on. Fortunately, he does remember that the official North Pole hard copy of pi is item number 2026. You should be able to feed that item number into the software to get the location of pi."
+            },
+            {
+              "type": "p",
+              "text": "The logistics software runs on a computer that has only a single register called the accumulator, or acc for short. The software is written in a simple but unusual assembly language which only has two instructions:"
+            },
+            {
+              "type": "pre",
+              "text": "acc = acc + X takes the current value of the accumulator, adds X to it, and stores the result back into the accumulator.\nacc = X - acc takes the value X, subtracts the value of the accumulator from it, and stores the result into the accumulator."
+            },
+            {
+              "type": "p",
+              "text": "So, if the accumulator contains 11, the instruction acc = acc + -3 would change the accumulator to 8. After that, the instruction acc = 93 - acc would change the accumulator to 85."
+            },
+            {
+              "type": "p",
+              "text": "Optionally, any instruction can be modified by a single conditional expression which appears after the instruction. This condition can be in one of two forms:"
+            },
+            {
+              "type": "pre",
+              "text": "... if acc < Y means the instruction is only run if the accumulator's value is less than Y.\n... if acc > Y means the instruction is only run if the accumulator's value is greater than Y."
+            },
+            {
+              "type": "p",
+              "text": "So, if the accumulator starts with the value 90, running the instruction acc = acc + 10 if acc < 100 would change the accumulator to 100. If the same instruction were run a second time, it would do nothing, leaving 100 in the accumulator."
+            },
+            {
+              "type": "p",
+              "text": "For example, suppose you had the following logistics software:"
+            },
+            {
+              "type": "pre",
+              "text": "acc = acc + 48 if acc < 460\nacc = 1538 - acc\nacc = 2109 - acc if acc > 1055\nacc = acc + 513\nacc = acc + -8 if acc > 1554\nacc = 3937 - acc\nacc = 4773 - acc if acc > 2385\nacc = acc + 1 if acc > 2380\nacc = 4765 - acc if acc < 2382\nacc = acc + -1 if acc < 2384\nacc = 4769 - acc if acc < 2385\nacc = acc + -359"
+            },
+            {
+              "type": "p",
+              "text": "To run the program, initialize the accumulator to the item number of the item you would like to locate, 2026. Then, execute each instruction from top to bottom. Afterward, the accumulator will contain the ID of the location where that item is stored."
+            },
+            {
+              "type": "p",
+              "text": "In the above example, running the logistics software on item number 2026 produces a location ID of 3545."
+            },
+            {
+              "type": "p",
+              "text": "What location ID does the logistics software report for item number 2026?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "title": "Unfathomable Workshop",
+      "parts": [
+        {
+          "part": 1,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "At long last, the very long train rolls into the station outside Santa's workshop. The only thing left to do is to bring all the supplies you've collected inside. One of the workshop Elves asks if you could please just bring everything to the receiving department in the back of the workshop so that it can be sorted."
+            },
+            {
+              "type": "p",
+              "text": "Before you can grab anything from the train, another Elf hands you a schematic of the workshop (your puzzle input). The fact that it's a schematic and not a map is already cause for concern; apparently, you can't actually run an operation of this scale in a normal workshop, and so some recent discoveries in space-warping technology have been implemented."
+            },
+            {
+              "type": "p",
+              "text": "The schematic describes different types of rooms; each room type has a single-character name and can be deployed any number of times in either recursive mode (shown first after each room name) or mundane mode (shown second after each room name)."
+            },
+            {
+              "type": "p",
+              "text": "A room deployed in recursive mode acts like a template which is automatically filled with other rooms. The diagram consists of a square grid of characters; each character corresponds to the name of a type of room to deploy in that position."
+            },
+            {
+              "type": "p",
+              "text": "A room deployed in mundane mode takes on the shape shown in the second diagram below the room's name. The diagram consists of a square grid of either walls (#) or empty space (.). Every room deployed in mundane mode has a single opening along each of its four outer walls; these act as doorways through which adjacent rooms can be accessed."
+            },
+            {
+              "type": "p",
+              "text": "For example:"
+            },
+            {
+              "type": "p",
+              "text": "Room \"T\":"
+            },
+            {
+              "type": "pre",
+              "text": "92tt9\n2929t\nTTt2T\nttt29\n99t9t"
+            },
+            {
+              "type": "pre",
+              "text": "##.##\n##..#\n..#..\n#...#\n##.##"
+            },
+            {
+              "type": "p",
+              "text": "Room \"t\":"
+            },
+            {
+              "type": "pre",
+              "text": "t9tt9\n9t2tt\nt9t9t\ntt22t\n9tt29"
+            },
+            {
+              "type": "pre",
+              "text": "##.##\n##..#\n..#..\n#..##\n##.##"
+            },
+            {
+              "type": "p",
+              "text": "Room \"9\":"
+            },
+            {
+              "type": "pre",
+              "text": "92229\nttt9t\nt2ttt\nt9t29\n9tt9t"
+            },
+            {
+              "type": "pre",
+              "text": "##.##\n###.#\n..#..\n#.###\n##.##"
+            },
+            {
+              "type": "p",
+              "text": "Room \"2\":"
+            },
+            {
+              "type": "pre",
+              "text": "92299\n222t2\n222t2\n9t222\n29229"
+            },
+            {
+              "type": "pre",
+              "text": "##.##\n#..##\n..#..\n##..#\n##.##"
+            },
+            {
+              "type": "p",
+              "text": "In both this example and your actual input, the entire workshop consists of a single instance of room T (room names are case-sensitive) deployed in recursive mode."
+            },
+            {
+              "type": "p",
+              "text": "If you were to immediately deploy (in mundane mode) each room requested by room T, room T's 5x5 map of room names would expand into a 25x25 map of walls and floors:"
+            },
+            {
+              "type": "pre",
+              "text": "##.####.####.####.####.##\n###.##..####..###..####.#\n..#....#....#....#....#..\n#.#####..##..###..###.###\n##.####.####.####.####.##\n##.####.####.####.####.##\n#..#####.##..#####.###..#\n..#....#....#....#....#..\n##..##.#####..##.####..##\n##.####.####.####.####.##\n##.####.####.####.####.##\n##..###..###..##..####..#\n..#....#....#....#....#..\n#...##...##..####..##...#\n##.####.####.####.####.##\n##.####.####.####.####.##\n##..###..###..##..#####.#\n..#....#....#....#....#..\n#..###..###..####..##.###\n##.####.####.####.####.##\n##.####.####.####.####.##\n###.####.###..####.###..#\n..#....#....#....#....#..\n#.####.####..###.####..##\n##.####.####.####.####.##"
+            },
+            {
+              "type": "p",
+              "text": "You can enter the workshop by starting on any empty space in the leftmost column. The receiving department in the back of the workshop can be reached by ending on any empty space in the rightmost column. Because many items from the train are quite heavy, you'll need to find the path that takes the fewest steps; because many items from the train are quite bulky, you can only step up, down, left, or right."
+            },
+            {
+              "type": "p",
+              "text": "In the above map, the fewest steps to start on the leftmost column and reach the rightmost column is 40. One way to do that is marked here with the starting position as S and each step taken as O:"
+            },
+            {
+              "type": "pre",
+              "text": "##.####.####.####.####.##\n###.##..####..###..####.#\n..#....#....#....#....#..\n#.#####..##..###..###.###\n##.####.####.####.####.##\n##.####.####.####.####.##\n#..#####.##..#####.###..#\n..#....#....#....#....#..\n##..##.#####..##.####..##\n##.####.####.####.####.##\n##.####.####.####.####.##\n##..###..###..##..####..#\nSO#OOOO#OOOO#....#OOOO#OO\n#OOO##OOO##OO####OO##OOO#\n##.####.####O####O####.##\n##.####.####O####O####.##\n##..###..###OO##OO#####.#\n..#....#....#OOOO#....#..\n#..###..###..####..##.###\n##.####.####.####.####.##\n##.####.####.####.####.##\n###.####.###..####.###..#\n..#....#....#....#....#..\n#.####.####..###.####..##\n##.####.####.####.####.##"
+            },
+            {
+              "type": "p",
+              "text": "However, this alone wouldn't give the workshop enough space. Instead, you'll need to first perform recursive expansion."
+            },
+            {
+              "type": "p",
+              "text": "To perform recursive expansion, replace each room name in your current map with an entire copy of that room deployed in recursive mode. Because you start with a recursive deployment of room T, your initial map (before any recursive expansions have been performed) consists of the first diagram immediately below Room \"T\": in your schematic."
+            },
+            {
+              "type": "p",
+              "text": "So, in this example, you would start with this map:"
+            },
+            {
+              "type": "pre",
+              "text": "92tt9\n2929t\nTTt2T\nttt29\n99t9t"
+            },
+            {
+              "type": "p",
+              "text": "After a single recursive expansion, you would have this much larger map:"
+            },
+            {
+              "type": "pre",
+              "text": "9222992299t9tt9t9tt992229\nttt9t222t29t2tt9t2ttttt9t\nt2ttt222t2t9t9tt9t9tt2ttt\nt9t299t222tt22ttt22tt9t29\n9tt9t292299tt299tt299tt9t\n92299922299229992229t9tt9\n222t2ttt9t222t2ttt9t9t2tt\n222t2t2ttt222t2t2tttt9t9t\n9t222t9t299t222t9t29tt22t\n292299tt9t292299tt9t9tt29\n92tt992tt9t9tt99229992tt9\n2929t2929t9t2tt222t22929t\nTTt2TTTt2Tt9t9t222t2TTt2T\nttt29ttt29tt22t9t222ttt29\n99t9t99t9t9tt292922999t9t\nt9tt9t9tt9t9tt99229992229\n9t2tt9t2tt9t2tt222t2ttt9t\nt9t9tt9t9tt9t9t222t2t2ttt\ntt22ttt22ttt22t9t222t9t29\n9tt299tt299tt29292299tt9t\n9222992229t9tt992229t9tt9\nttt9tttt9t9t2ttttt9t9t2tt\nt2tttt2tttt9t9tt2tttt9t9t\nt9t29t9t29tt22tt9t29tt22t\n9tt9t9tt9t9tt299tt9t9tt29"
+            },
+            {
+              "type": "p",
+              "text": "To get the final map, after all recursive expansions have been performed, you will still need to perform the final step of deploying all rooms shown in your map in mundane mode. In the above example, performing a single recursive expansion leaves you with a 25x25 map; deploying all of those rooms in mundane mode would then leave you with a 125x125 map! Merely the top-left corner of that map is shown here:"
+            },
+            {
+              "type": "pre",
+              "text": "##.####.####.####.####.####.####.####.####.####.####.####.####.####.## -->\n###.##..###..###..#####.####.##..###..#####.####.###..####.###..###..#\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#.#####..###..###..##.####.#####..###..##.####.####..###.####..###..##\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   M\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   o\n##..###..###..####.###..##..###..###..####..##..#####.###..##..####..#   r\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..   e\n#..###..###..###.####..####..###..###..##..####..##.####..####..##..##\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   m\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   a\n##..##..####..###..###..##..###..###..####..##..####..####.###..####.#   p\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#..####..##..###..###..####..###..###..##..####..##..###.####..###.###   t\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   h\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   i\n##..####.###..##..#####.####.###..##..###..###..####..###..##..###..##   s\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#..###.####..####..##.####.####..####..###..###..##..###..####..###..#   w\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   a\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   y\n###.###..###..####.###..##..#####.##..###..#####.####.###..###..##..##   !\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#.####..###..###.####..####..##.#####..###..##.####.####..###..####..#\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.## -->"
+            },
+            {
+              "type": "pre",
+              "text": "|                                                                    |\nV                         More map this way!                         V"
+            },
+            {
+              "type": "p",
+              "text": "Of course, this is still not enough space. Instead, you will need to start with a recursive deployment of room T, perform a total of eight recursive expansions, and then deploy every room in mundane mode."
+            },
+            {
+              "type": "p",
+              "text": "In this example, after no recursive expansions you would be left with a 25x25 map, after one recursive expansion you would be left with a 125x125 map, but after all eight recursive expansions you would be left with a 9765625x9765625 map!"
+            },
+            {
+              "type": "p",
+              "text": "Merely the top-left corner of that massive map is shown here:"
+            },
+            {
+              "type": "pre",
+              "text": "##.####.####.####.####.####.####.####.####.####.####.####.####.####.## -->\n###.##..###..###..#####.####.##..###..#####.####.####.##..###..#####.#\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#.#####..###..###..##.####.#####..###..##.####.####.#####..###..##.###\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   M\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   o\n##..###..###..####.###..##..###..###..####..##..###..###..###..####..#   r\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..   e\n#..###..###..###.####..####..###..###..##..####..###..###..###..##..##\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   m\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   a\n##..##..####..###..###..##..###..###..####..##..###..###..###..####..#   p\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#..####..##..###..###..####..###..###..##..####..###..###..###..##..##   t\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   h\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   i\n##..####.###..##..#####.####.###..##..###..###..#####.###..##..###..##   s\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#..###.####..####..##.####.####..####..###..###..##.####..####..###..#   w\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   a\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##   y\n###.###..###..####.###..##..#####.##..###..#####.##..#####.##..###..##   !\n..#....#....#....#....#....#....#....#....#....#....#....#....#....#..\n#.####..###..###.####..####..##.#####..###..##.#####..##.#####..###..#\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.##\n##.####.####.####.####.####.####.####.####.####.####.####.####.####.## -->"
+            },
+            {
+              "type": "pre",
+              "text": "|                                                                    |\nV                         More map this way!                         V"
+            },
+            {
+              "type": "p",
+              "text": "Once you have your fully-expanded map, you need to find the fewest steps required to get from any position in the leftmost column (the front door) to any position in the rightmost column (the receiving department). In the above example, this would take 19472200 steps."
+            },
+            {
+              "type": "p",
+              "text": "Start with a recursive deployment of room T, perform a total of eight recursive expansions, and then deploy every room on your resulting map in mundane mode. Then, what is the fewest steps required to get from any empty space in the leftmost column to any empty space in the rightmost column?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

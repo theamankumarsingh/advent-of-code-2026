@@ -1,0 +1,24 @@
+---
+interface Props {
+  filled?: boolean;
+  class?: string;
+}
+const { filled = true, class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['star-icon', className]}
+  viewBox="0 0 24 24"
+  width="20"
+  height="20"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M12 2.6l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.2l-5.72 3.01 1.09-6.37L2.74 9.33l6.4-.93L12 2.6z"
+    fill={filled ? 'currentColor' : 'none'}
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+</svg>

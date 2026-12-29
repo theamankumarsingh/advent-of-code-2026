@@ -1,0 +1,124 @@
+---
+import Snowman from './Snowman.astro';
+import PineSprig from './PineSprig.astro';
+---
+
+<div class="hero-scene">
+  <svg class="hero-scene__art" viewBox="0 0 640 440" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="frost-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EAF4F4" />
+        <stop offset="1" stop-color="#BFD9DC" />
+      </linearGradient>
+    </defs>
+
+    <!-- wall -->
+    <rect x="0" y="0" width="640" height="440" fill="#F7EEDC" />
+    <rect x="0" y="0" width="640" height="440" fill="none" stroke="#123B2A" stroke-width="3" />
+    <path d="M0 286 H640" stroke="#123B2A" stroke-width="2" opacity="0.16" />
+
+    <!-- window -->
+    <rect x="34" y="36" width="344" height="226" rx="18" fill="url(#frost-sky)" />
+    <circle class="hero-scene__dot" cx="92" cy="76" r="3" fill="#FFFDF6" opacity="0.9" />
+    <circle class="hero-scene__dot" cx="142" cy="102" r="2" fill="#FFFDF6" opacity="0.8" />
+    <circle class="hero-scene__dot" cx="304" cy="72" r="2.5" fill="#FFFDF6" opacity="0.9" />
+    <circle class="hero-scene__dot" cx="334" cy="118" r="2" fill="#FFFDF6" opacity="0.8" />
+    <circle class="hero-scene__dot" cx="196" cy="62" r="1.8" fill="#FFFDF6" opacity="0.7" />
+    <circle class="hero-scene__dot" cx="62" cy="128" r="2" fill="#FFFDF6" opacity="0.8" />
+    <!-- distant pines -->
+    <g>
+      <path d="M64 250 L92 172 L120 250 Z" fill="#2E6B4E" />
+      <path d="M104 250 L140 150 L176 250 Z" fill="#1C523C" />
+      <path d="M160 250 L194 180 L228 250 Z" fill="#2E6B4E" />
+      <path d="M236 250 L268 164 L300 250 Z" fill="#1C523C" />
+      <path d="M296 250 L322 192 L348 250 Z" fill="#2E6B4E" />
+    </g>
+    <!-- snow inside window -->
+    <path d="M34 246 Q 70 232 106 244 T 182 240 T 258 246 T 334 238 Q 362 236 378 246 L378 262 L34 262 Z" fill="#FFFDF6" />
+    <!-- window frame -->
+    <rect x="34" y="36" width="344" height="226" rx="18" fill="none" stroke="#7B5A30" stroke-width="9" />
+    <path d="M206 40 V258 M38 150 H374" stroke="#7B5A30" stroke-width="7" />
+    <!-- sill and snow drift -->
+    <rect x="22" y="258" width="368" height="18" rx="6" fill="#C89B47" stroke="#7B5A30" stroke-width="3" />
+    <path d="M32 260 Q 58 244 88 255 T 146 250 T 204 256 T 260 250 T 322 256 Q 356 246 380 260 Z" fill="#FFFDF6" />
+
+    <!-- string lights across the top -->
+    <path d="M0 24 C 96 58, 190 12, 298 30 S 490 44, 640 18" fill="none" stroke="#6B4A2B" stroke-width="2.5" opacity="0.75" />
+    <g>
+      <g transform="translate(82 38)"><path d="M-4 0 q 4 -5 8 0 l -2.6 8 q -1.4 2 -2.8 0 Z" fill="#C89B47" stroke="#1E2622" stroke-width="1.2" /></g>
+      <g transform="translate(162 24)"><path d="M-4 0 q 4 -5 8 0 l -2.6 8 q -1.4 2 -2.8 0 Z" fill="#9E2B3A" stroke="#1E2622" stroke-width="1.2" /></g>
+      <g transform="translate(252 32)"><path d="M-4 0 q 4 -5 8 0 l -2.6 8 q -1.4 2 -2.8 0 Z" fill="#C9DEE0" stroke="#1E2622" stroke-width="1.2" /></g>
+      <g transform="translate(346 40)"><path d="M-4 0 q 4 -5 8 0 l -2.6 8 q -1.4 2 -2.8 0 Z" fill="#2E6B4E" stroke="#1E2622" stroke-width="1.2" /></g>
+      <g transform="translate(448 30)"><path d="M-4 0 q 4 -5 8 0 l -2.6 8 q -1.4 2 -2.8 0 Z" fill="#C89B47" stroke="#1E2622" stroke-width="1.2" /></g>
+      <g transform="translate(542 36)"><path d="M-4 0 q 4 -5 8 0 l -2.6 8 q -1.4 2 -2.8 0 Z" fill="#9E2B3A" stroke="#1E2622" stroke-width="1.2" /></g>
+      <g transform="translate(612 26)"><path d="M-4 0 q 4 -5 8 0 l -2.6 8 q -1.4 2 -2.8 0 Z" fill="#C9DEE0" stroke="#1E2622" stroke-width="1.2" /></g>
+    </g>
+
+    <!-- desk -->
+    <rect x="0" y="316" width="640" height="24" fill="#C79E66" stroke="#7B5A30" stroke-width="3" />
+    <rect x="0" y="340" width="640" height="100" fill="#B88952" />
+    <path d="M0 340 H640" stroke="#7B5A30" stroke-width="3" />
+    <g stroke="#A97B46" stroke-width="2" opacity="0.55">
+      <path d="M40 356 H220 M280 372 H560 M70 398 H300 M360 414 H600 M420 356 H520" />
+    </g>
+
+    <!-- open notebook -->
+    <g transform="rotate(-3 235 324)">
+      <rect x="76" y="266" width="158" height="118" rx="8" fill="#FFFDF6" stroke="#1E2622" stroke-width="2.5" />
+      <rect x="234" y="266" width="158" height="118" rx="8" fill="#FFFDF6" stroke="#1E2622" stroke-width="2.5" />
+      <path d="M234 268 V382" stroke="#1E2622" stroke-width="2" opacity="0.5" />
+      <!-- left page: doodles and notes -->
+      <path d="M94 290 H188 M94 306 H204 M94 322 H176 M94 338 H198 M94 354 H154" stroke="#8FA099" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M166 300 l7 14 l15 -4 l-11 11 l4 15 l-14 -8 l-13 8 l4 -15 l-11 -11 l15 4 z" fill="none" stroke="#C89B47" stroke-width="2.2" stroke-linejoin="round" />
+      <!-- right page: code-ish lines -->
+      <path d="M252 290 H320 M252 306 H356 M266 322 H342 M266 338 H366 M266 354 H334" stroke="#2E6B4E" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M320 290 H366 M342 322 H386" stroke="#9E2B3A" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M326 306 H344" stroke="#C89B47" stroke-width="2.6" stroke-linecap="round" />
+      <!-- bookmark -->
+      <path d="M332 266 L332 310 L341 302 L350 310 L350 266 Z" fill="#9E2B3A" stroke="#1E2622" stroke-width="1.8" />
+    </g>
+
+    <!-- pencil -->
+    <g transform="rotate(18 414 354)">
+      <rect x="378" y="348" width="72" height="10" rx="3" fill="#C89B47" stroke="#1E2622" stroke-width="1.8" />
+      <path d="M450 348 L462 353 L450 358 Z" fill="#F3E2C2" stroke="#1E2622" stroke-width="1.8" />
+      <path d="M456 351 L462 353 L456 355 Z" fill="#1E2622" />
+      <rect x="378" y="348" width="10" height="10" rx="3" fill="#9E2B3A" stroke="#1E2622" stroke-width="1.8" />
+    </g>
+
+    <!-- cocoa mug -->
+    <path d="M487 276 C 516 272, 518 310, 488 308" fill="none" stroke="#1E2622" stroke-width="11" stroke-linecap="round" />
+    <path d="M487 276 C 516 272, 518 310, 488 308" fill="none" stroke="#9E2B3A" stroke-width="6.5" stroke-linecap="round" />
+    <rect x="424" y="258" width="70" height="78" rx="12" fill="#9E2B3A" stroke="#1E2622" stroke-width="2.5" />
+    <path d="M426 300 H492" stroke="#FBF5E8" stroke-width="4" opacity="0.7" />
+    <ellipse cx="459" cy="259" rx="34" ry="9" fill="#FFFDF6" stroke="#1E2622" stroke-width="2.2" />
+    <ellipse cx="459" cy="259" rx="26" ry="5.5" fill="#5A3A24" />
+    <rect x="447" y="253" width="9" height="7" rx="2" fill="#FFFDF6" opacity="0.95" />
+    <rect x="464" y="255" width="8" height="6" rx="2" fill="#FFFDF6" opacity="0.95" />
+    <g class="hero-scene__steam" fill="none" stroke="#8FA8AA" stroke-width="3" stroke-linecap="round">
+      <path d="M443 240 C 434 227, 452 220, 443 206" />
+      <path d="M462 236 C 453 222, 471 214, 462 200" />
+      <path d="M480 240 C 472 228, 488 221, 480 209" />
+    </g>
+
+    <!-- shadow under snowman spot -->
+    <ellipse cx="568" cy="344" rx="58" ry="9" fill="#1E2622" opacity="0.12" />
+  </svg>
+
+  <PineSprig class="hero-scene__sprig" />
+
+  <label
+    for="snow-toggle"
+    class="snowman-toggle snowman-toggle--hero"
+    aria-hidden="true"
+    title="Click the snowman to let it snow"
+  >
+    <Snowman />
+    <span class="snow-hint">
+      <span>Let it snow</span>
+      <svg class="doodle-arrow" viewBox="0 0 46 32" aria-hidden="true">
+        <path d="M3 6 C 16 22, 28 24, 40 16 M40 16 l-9 -3 M40 16 l-5 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  </label>
+</div>

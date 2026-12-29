@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "488b5ae866714d2d371557478d7361a0b61694297c6b8db2c6990233593dc066": {
+      "cacheKey": "488b5ae866714d2d371557478d7361a0b61694297c6b8db2c6990233593dc066",
+      "command": "uv run aoc 1 1",
+      "output": "71020800",
+      "elapsedMs": 20.21,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:20:33Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "b9d606eb3a84d80839ca01b245fb445a84a7a1f4ae5737c76e69e6e2fdea79d4": {
+      "cacheKey": "b9d606eb3a84d80839ca01b245fb445a84a7a1f4ae5737c76e69e6e2fdea79d4",
+      "command": "uv run aoc 1 2",
+      "output": "31507434",
+      "elapsedMs": 20.44,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:20:33Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "68cc2131616e57aff20517e52638e2b8bfcb232d5f925ca62682a47a2443d2fe": {
+      "cacheKey": "68cc2131616e57aff20517e52638e2b8bfcb232d5f925ca62682a47a2443d2fe",
+      "command": "uv run aoc 2 1",
+      "output": "3559",
+      "elapsedMs": 18.11,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:20:33Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "053b10e5482e2d7bca12295e72ab9a8ec615061746ccfb8c419509c09c5b3577": {
+      "cacheKey": "053b10e5482e2d7bca12295e72ab9a8ec615061746ccfb8c419509c09c5b3577",
+      "command": "uv run aoc 2 2",
+      "output": "5833",
+      "elapsedMs": 21.04,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:20:33Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "f79f415ab511236d65a6ae8b4eeec9e796f727bc5eb33934d2acea5b5895ef11": {
+      "cacheKey": "f79f415ab511236d65a6ae8b4eeec9e796f727bc5eb33934d2acea5b5895ef11",
+      "command": "uv run aoc 3 1",
+      "output": "318",
+      "elapsedMs": 895.53,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:20:34Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "fd8e20311050db5626c82365e7e7559890887ac551a09f3da50d177a0079dd6b": {
+      "cacheKey": "fd8e20311050db5626c82365e7e7559890887ac551a09f3da50d177a0079dd6b",
+      "command": "uv run aoc 3 2",
+      "output": "1284",
+      "elapsedMs": 103330.31,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:17Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "aef030466480630903cd048c67e5aadd5931fda20cca230fb5a786f86e7f8f3c": {
+      "cacheKey": "aef030466480630903cd048c67e5aadd5931fda20cca230fb5a786f86e7f8f3c",
+      "command": "uv run aoc 4 1",
+      "output": "8073",
+      "elapsedMs": 20.38,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:17Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "872f1881223b55023c2503ba8ff053aae88ef16ac4e39507e23027564c513313": {
+      "cacheKey": "872f1881223b55023c2503ba8ff053aae88ef16ac4e39507e23027564c513313",
+      "command": "uv run aoc 4 2",
+      "output": "1861",
+      "elapsedMs": 1561.38,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:19Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "6d011f1569516c4ff1c9905d4a7859624c784dd1ff1ab0d9665647481886c356": {
+      "cacheKey": "6d011f1569516c4ff1c9905d4a7859624c784dd1ff1ab0d9665647481886c356",
+      "command": "uv run aoc 5 1",
+      "output": "19953",
+      "elapsedMs": 13.65,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:19Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "e45ce81892538e9e720011561cce7ea3d3d104a0dc35d3edf6903812782ed512": {
+      "cacheKey": "e45ce81892538e9e720011561cce7ea3d3d104a0dc35d3edf6903812782ed512",
+      "command": "uv run aoc 6 1",
+      "output": "1676",
+      "elapsedMs": 17.89,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:19Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "04abed76d663f6e09fab9ebf218b69a5a38c57f6bc2ad4dfc1726fe01ba58053": {
+      "cacheKey": "04abed76d663f6e09fab9ebf218b69a5a38c57f6bc2ad4dfc1726fe01ba58053",
+      "command": "uv run aoc 7 1",
+      "output": "10475,11012",
+      "elapsedMs": 14.87,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:19Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "9d75524a3c3d695c159cc691de2f62af9952d2eeca3a322356d1d090890789a4": {
+      "cacheKey": "9d75524a3c3d695c159cc691de2f62af9952d2eeca3a322356d1d090890789a4",
+      "command": "uv run aoc 7 2",
+      "output": "14327,13754",
+      "elapsedMs": 211.31,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:19Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    },
+    "6cfd75b62448151525fc9e2f8140d77fd6986752b77cc235427464b1705b9af5": {
+      "cacheKey": "6cfd75b62448151525fc9e2f8140d77fd6986752b77cc235427464b1705b9af5",
+      "command": "uv run aoc 8 1",
+      "output": "dfkhtpfbdhtpvkpf",
+      "elapsedMs": 14.21,
+      "exitCode": 0,
+      "verifiedAt": "2026-12-29T16:22:19Z",
+      "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+      "pythonVersion": "3.15.3"
+    }
+  }
+}

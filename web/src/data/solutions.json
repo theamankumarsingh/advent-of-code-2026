@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "repo": {
+    "name": "advent-of-code-2026",
+    "url": "https://github.com/theamankumarsingh/advent-of-code-2026",
+    "totalDays": 12,
+    "daysComplete": 5,
+    "starsEarned": 13,
+    "starsPossible": 24,
+    "scriptsCount": 13,
+    "pythonVersion": "3.15.3"
+  },
+  "days": [
+    {
+      "day": 1,
+      "title": "Dusty Shed",
+      "p1": true,
+      "p2": true,
+      "complete": true,
+      "status": "open",
+      "statusLabel": "Door open",
+      "stars": 2,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%201",
+      "input": {
+        "exists": true,
+        "path": "Day 1/1-input.txt",
+        "bytes": 7976,
+        "lines": 1994,
+        "charset": {
+          "size": 10,
+          "description": "digits (0–9)",
+          "symbols": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        "dimensions": "1994 × 3 (uniform)",
+        "shape": "1,994 lines of integers",
+        "metrics": [
+          {
+            "label": "Distinct values",
+            "value": "500"
+          },
+          {
+            "label": "Value range",
+            "value": "104–997"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 1/1-1.py",
+          "filename": "1-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%201/1-1.py",
+          "lines": 22,
+          "sha256": "6e54fbf63b7a6c281043fe7460be5c4ea6b5e6dac8b8d0ba81a5d207acd2298c",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 1 - Part 1\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"1-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    frequency = dict()\n    for l in lines:\n        if int(l) not in frequency:\n            frequency[int(l)] = 1\n        else:\n            frequency[int(l)] += 1\n    sorted_frequency = sorted(frequency.items(), reverse=True, key=lambda x: x[1])\n    prod = sorted_frequency[0][0] * sorted_frequency[1][0] * sorted_frequency[2][0]\n    return prod\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "71020800",
+            "elapsedMs": 20.21,
+            "exitCode": 0,
+            "command": "uv run aoc 1 1",
+            "verifiedAt": "2026-12-29T16:20:33Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "488b5ae866714d2d371557478d7361a0b61694297c6b8db2c6990233593dc066"
+          }
+        },
+        {
+          "part": 2,
+          "path": "Day 1/1-2.py",
+          "filename": "1-2.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%201/1-2.py",
+          "lines": 22,
+          "sha256": "341a255878c24570330b165f219681ff4fc4ce517b61754cc66451272e87be37",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 1 - Part 2\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"1-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    frequency = dict()\n    for l in lines:\n        if int(l) not in frequency:\n            frequency[int(l)] = 1\n        else:\n            frequency[int(l)] += 1\n    sorted_frequency = sorted(frequency.items(), reverse=True, key=lambda x: x[1])\n    prod = sorted_frequency[-1][0] * sorted_frequency[-2][0] * sorted_frequency[-3][0]\n    return prod\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "31507434",
+            "elapsedMs": 20.44,
+            "exitCode": 0,
+            "command": "uv run aoc 1 2",
+            "verifiedAt": "2026-12-29T16:20:33Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "b9d606eb3a84d80839ca01b245fb445a84a7a1f4ae5737c76e69e6e2fdea79d4"
+          }
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Fulminating Farmland",
+      "p1": true,
+      "p2": true,
+      "complete": true,
+      "status": "open",
+      "statusLabel": "Door open",
+      "stars": 2,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%202",
+      "input": {
+        "exists": true,
+        "path": "Day 2/2-input.txt",
+        "bytes": 974,
+        "lines": 1,
+        "charset": {
+          "size": 5,
+          "description": "? + b, o, r, v, y",
+          "symbols": [
+            "b",
+            "o",
+            "r",
+            "v",
+            "y"
+          ]
+        },
+        "dimensions": "1 line(s), widths 973–973",
+        "shape": "1 line of 973 rotor moves",
+        "metrics": [
+          {
+            "label": "Program length",
+            "value": "973 moves"
+          },
+          {
+            "label": "Colours",
+            "value": "b, o, r, v, y"
+          },
+          {
+            "label": "Colour counts",
+            "value": "b 131 · o 288 · r 238 · v 210 · y 106"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 2/2-1.py",
+          "filename": "2-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%202/2-1.py",
+          "lines": 24,
+          "sha256": "6517ee9e130d9e0217447adc74d30fe7e4479ebae3dde25e9f49e22dd1bf21f1",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 2 - Part 1\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"2-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    waypoint_map = list(\"roygbv\")\n    program = list(lines[0])\n    distance = 0\n    location = 0\n    for p in program:\n        if p == waypoint_map[location]:\n            distance += 6\n        else:\n            distance += (waypoint_map.index(p) - location) % 6\n        location = waypoint_map.index(p)\n    return distance\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "3559",
+            "elapsedMs": 18.11,
+            "exitCode": 0,
+            "command": "uv run aoc 2 1",
+            "verifiedAt": "2026-12-29T16:20:33Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "68cc2131616e57aff20517e52638e2b8bfcb232d5f925ca62682a47a2443d2fe"
+          }
+        },
+        {
+          "part": 2,
+          "path": "Day 2/2-2.py",
+          "filename": "2-2.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%202/2-2.py",
+          "lines": 35,
+          "sha256": "2f7cc4748f6559cc4d6234eae0c464554d73efd1fbcb55b9df84fe87bbc754b5",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 2 - Part 2\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"2-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    waypoint_map = list(\"roygbv\")\n    program = list(lines[0])\n    frequency = dict()\n    for p in program:\n        if p not in frequency:\n            frequency[p] = 1\n        else:\n            frequency[p] += 1\n    optimized_program = list()\n    for c in list(\"rvbgyo\"):\n        if c in frequency:\n            optimized_program += [c]*frequency[c]\n    \n    distance = 0\n    location = 0\n    for p in optimized_program:\n        if p == waypoint_map[location]:\n            distance += 6\n        else:\n            distance += (waypoint_map.index(p) - location) % 6\n        location = waypoint_map.index(p)\n    return distance\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "5833",
+            "elapsedMs": 21.04,
+            "exitCode": 0,
+            "command": "uv run aoc 2 2",
+            "verifiedAt": "2026-12-29T16:20:33Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "053b10e5482e2d7bca12295e72ab9a8ec615061746ccfb8c419509c09c5b3577"
+          }
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Foggy Forest",
+      "p1": true,
+      "p2": true,
+      "complete": true,
+      "status": "open",
+      "statusLabel": "Door open",
+      "stars": 2,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%203",
+      "input": {
+        "exists": true,
+        "path": "Day 3/3-input.txt",
+        "bytes": 20022,
+        "lines": 141,
+        "charset": {
+          "size": 2,
+          "description": "trees (#) and open ground (.)",
+          "symbols": [
+            "#",
+            "."
+          ]
+        },
+        "dimensions": "141 × 141 (uniform)",
+        "shape": "141 × 141 grid of trees and open ground",
+        "metrics": [
+          {
+            "label": "Grid",
+            "value": "141 × 141"
+          },
+          {
+            "label": "Trees (#)",
+            "value": "1,336"
+          },
+          {
+            "label": "Open ground (.)",
+            "value": "18,545"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 3/3-1.py",
+          "filename": "3-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%203/3-1.py",
+          "lines": 30,
+          "sha256": "7e4b83edf8500f121a36448520ea4f384fa13aa04e90a46c254ee8c997fd4fb6",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 3 - Part 1\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"3-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    lines = [list(x) for x in lines]\n    trees_location = list()\n    for i in range(len(lines)):\n        for j in range(len(lines[0])):\n            if lines[i][j] == '#':\n                trees_location.append((i,j))\n    count = 0\n    for location in trees_location:\n        increment = 1\n        while True:\n            if location[0] + increment < len(lines) and location[1] + increment < len(lines[0]):\n                if (location[0] + increment, location[1]) in trees_location and (location[0], location[1] + increment) in trees_location and (location[0] + increment, location[1] + increment) in trees_location:\n                    count += 1\n                increment += 1\n            else:\n                break\n    return count\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "318",
+            "elapsedMs": 895.53,
+            "exitCode": 0,
+            "command": "uv run aoc 3 1",
+            "verifiedAt": "2026-12-29T16:20:34Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "f79f415ab511236d65a6ae8b4eeec9e796f727bc5eb33934d2acea5b5895ef11"
+          }
+        },
+        {
+          "part": 2,
+          "path": "Day 3/3-2.py",
+          "filename": "3-2.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%203/3-2.py",
+          "lines": 35,
+          "sha256": "22ece404c4af0a22dae3cc6264dde6af8af2ee0291fbcbee55493c95a48ca212",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 3 - Part 2\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"3-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    lines = [list(x) for x in lines]\n    trees_location = list()\n    for i in range(len(lines)):\n        for j in range(len(lines[0])):\n            if lines[i][j] == '#':\n                trees_location.append((i,j))\n    count = 0\n    for location in trees_location:\n        increment = 1\n        while True:\n            if location[0] + increment < len(lines) and location[1] + increment < len(lines[0]):\n                if (location[0] + increment, location[1]) in trees_location and (location[0], location[1] + increment) in trees_location and (location[0] + increment, location[1] + increment) in trees_location:\n                    count += 1\n                spin = 1\n                while spin < len(lines[0]):\n                    if (location[0] + increment, location[1] + spin) in trees_location and (location[0] - spin, location[1] + increment) in trees_location and (location[0] + increment - spin, location[1] + increment + spin) in trees_location:\n                        count += 1\n                    spin += 1\n                increment += 1\n            else:\n                break\n    return count\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "1284",
+            "elapsedMs": 103330.31,
+            "exitCode": 0,
+            "command": "uv run aoc 3 2",
+            "verifiedAt": "2026-12-29T16:22:17Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "fd8e20311050db5626c82365e7e7559890887ac551a09f3da50d177a0079dd6b"
+          }
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Perilous Pier",
+      "p1": true,
+      "p2": true,
+      "complete": true,
+      "status": "open",
+      "statusLabel": "Door open",
+      "stars": 2,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%204",
+      "input": {
+        "exists": true,
+        "path": "Day 4/4-input.txt",
+        "bytes": 23988,
+        "lines": 3988,
+        "charset": {
+          "size": 7,
+          "description": "? + b, g, o, r, v, y",
+          "symbols": [
+            "?",
+            "b",
+            "g",
+            "o",
+            "r",
+            "v",
+            "y"
+          ]
+        },
+        "dimensions": "3988 line(s), widths 2–8",
+        "shape": "3,988 short rows, 20,000 cells total",
+        "metrics": [
+          {
+            "label": "Rows",
+            "value": "3,988"
+          },
+          {
+            "label": "Cells",
+            "value": "20,000"
+          },
+          {
+            "label": "Row width",
+            "value": "2–8"
+          },
+          {
+            "label": "Alphabet",
+            "value": "? + b, g, o, r, v, y"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 4/4-1.py",
+          "filename": "4-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%204/4-1.py",
+          "lines": 28,
+          "sha256": "0a6b8042302c37aabc3617b6cfd322f8a53ad1e36a039f6f37b246eacf02a6a2",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 4 - Part 1\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"4-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    count = 0\n    for line in lines:\n        for substring_len in range(1,len(line)+1):\n            flag = True\n            substring = line[:substring_len]\n            for i in range(len(substring)):\n                extract = set([line[pos] for pos in range(i, len(line), len(substring))])\n                if '?' in extract and len(extract)>2:\n                    flag = False\n                elif '?' not in extract and len(extract)>1:\n                    flag = False\n            if flag:\n                count+=substring_len\n                break\n    return count\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "8073",
+            "elapsedMs": 20.38,
+            "exitCode": 0,
+            "command": "uv run aoc 4 1",
+            "verifiedAt": "2026-12-29T16:22:17Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "aef030466480630903cd048c67e5aadd5931fda20cca230fb5a786f86e7f8f3c"
+          }
+        },
+        {
+          "part": 2,
+          "path": "Day 4/4-2.py",
+          "filename": "4-2.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%204/4-2.py",
+          "lines": 28,
+          "sha256": "4f799251888ac7537d9ebe9cd7013d127f366bdb550029b2c35aa7209778fd9e",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 4 - Part 2\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"4-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    line = \"\".join(lines)\n    count = 0\n    for substring_len in range(1,len(line)+1):\n        flag = True\n        substring = line[:substring_len]\n        for i in range(len(substring)):\n            extract = set([line[pos] for pos in range(i, len(line), len(substring))])\n            if '?' in extract and len(extract)>2:\n                flag = False\n            elif '?' not in extract and len(extract)>1:\n                flag = False\n        if flag:\n            count+=substring_len\n            break\n    return count\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "1861",
+            "elapsedMs": 1561.38,
+            "exitCode": 0,
+            "command": "uv run aoc 4 2",
+            "verifiedAt": "2026-12-29T16:22:19Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "872f1881223b55023c2503ba8ff053aae88ef16ac4e39507e23027564c513313"
+          }
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Rhythmic Factory",
+      "p1": true,
+      "p2": false,
+      "complete": false,
+      "status": "cracked",
+      "statusLabel": "Partially open",
+      "stars": 1,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%205",
+      "input": {
+        "exists": true,
+        "path": "Day 5/5-input.txt",
+        "bytes": 50,
+        "lines": 1,
+        "charset": {
+          "size": 21,
+          "description": "21 distinct characters",
+          "symbols": null
+        },
+        "dimensions": "1 line(s), widths 49–49",
+        "shape": "1 line of 9 button tokens",
+        "metrics": [
+          {
+            "label": "Button tokens",
+            "value": "9"
+          },
+          {
+            "label": "Sequences tried",
+            "value": "9 + 81 + 729 = 819"
+          },
+          {
+            "label": "Operations",
+            "value": "append, bksp, oct, replace, /, *"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 5/5-1.py",
+          "filename": "5-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%205/5-1.py",
+          "lines": 35,
+          "sha256": "28176cf70fc10f38849706db3f6112924d35470bb0bfda9c646cc59a22025447",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 5 - Part 1\"\"\"\n\nfrom pathlib import Path\nimport itertools\n\ndef read_input():\n    return Path(__file__).with_name(f\"5-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    buttons = lines[0].split()\n    numbers = set()\n    for i in range(3):\n        p = list(itertools.product(buttons, repeat=i+1))\n        for sequence in p:\n            n = 0\n            for btn in sequence:\n                if btn == '[bksp]':\n                    n = n//10\n                elif btn == '[oct]':\n                    n = int(oct(n)[2:])\n                elif '->' in btn:\n                    n = int(str(n).replace(btn[1:-1].split('->')[0], btn[1:-1].split('->')[1]))\n                elif '/' in btn:\n                    n = n//int(btn[2:-1])\n                elif '*' in btn:\n                    n = n*int(btn[2:-1])\n                else:\n                    n = int(str(n) + btn[1:-1])\n            numbers.add(n)\n    return sum(numbers)\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "19953",
+            "elapsedMs": 13.65,
+            "exitCode": 0,
+            "command": "uv run aoc 5 1",
+            "verifiedAt": "2026-12-29T16:22:19Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "6d011f1569516c4ff1c9905d4a7859624c784dd1ff1ab0d9665647481886c356"
+          }
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Obscured Airfield",
+      "p1": true,
+      "p2": false,
+      "complete": false,
+      "status": "cracked",
+      "statusLabel": "Partially open",
+      "stars": 1,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%206",
+      "input": {
+        "exists": true,
+        "path": "Day 6/6-input.txt",
+        "bytes": 20998,
+        "lines": 1559,
+        "charset": {
+          "size": 12,
+          "description": "digits (0–9), comma, hyphen",
+          "symbols": [
+            ",",
+            "-",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        "dimensions": "1559 line(s), widths 4–24",
+        "shape": "1,559 lines of node connections",
+        "metrics": [
+          {
+            "label": "Connections",
+            "value": "1,559"
+          },
+          {
+            "label": "Unique node names",
+            "value": "1,681"
+          },
+          {
+            "label": "Largest listed group",
+            "value": "5"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 6/6-1.py",
+          "filename": "6-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%206/6-1.py",
+          "lines": 36,
+          "sha256": "12b98cddd3af479189521adbfe908b63c35daa5d7cdd8051b6232c1a0c49be86",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 6 - Part 1\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"6-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    connections = dict()\n    for line in lines:\n        p1, p2 = line.split(\"-\")\n        if p1 not in connections:\n            connections[p1] = set(p2.split(','))\n        else:\n            connections[p1].update(set(p2.split(',')))\n        for p2_element in p2.split(','):\n            if p2_element not in connections:\n                connections[p2_element] = {p1}\n            else:\n                connections[p2_element].add(p1)\n    while(len(connections)>1):\n        border_keys = list()\n        for key, value in connections.items():\n            if len(value)<4:\n                border_keys.append(key)\n        for key in border_keys:\n            value = connections[key]\n            for v in value:\n                connections[v].discard(key)\n            del connections[key]\n    return int(list(connections.keys())[0])\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "1676",
+            "elapsedMs": 17.89,
+            "exitCode": 0,
+            "command": "uv run aoc 6 1",
+            "verifiedAt": "2026-12-29T16:22:19Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "e45ce81892538e9e720011561cce7ea3d3d104a0dc35d3edf6903812782ed512"
+          }
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Lava Flows",
+      "p1": true,
+      "p2": true,
+      "complete": true,
+      "status": "open",
+      "statusLabel": "Door open",
+      "stars": 2,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%207",
+      "input": {
+        "exists": true,
+        "path": "Day 7/7-input.txt",
+        "bytes": 23065,
+        "lines": 824,
+        "charset": {
+          "size": 48,
+          "description": "48 distinct characters",
+          "symbols": null
+        },
+        "dimensions": "824 line(s), widths 18–35",
+        "shape": "824 coordinate relation statements",
+        "metrics": [
+          {
+            "label": "Statements",
+            "value": "824"
+          },
+          {
+            "label": "Unique names",
+            "value": "633"
+          },
+          {
+            "label": "Relations",
+            "value": "at ×114 · from ×351 · between ×359"
+          },
+          {
+            "label": "Dependency network",
+            "value": "155 nodes · 15 levels"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 7/7-1.py",
+          "filename": "7-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%207/7-1.py",
+          "lines": 38,
+          "sha256": "7a31145b49516016b9f030b8e8d949d04f87967ba5a010904b7b2ab4d69454ef",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 7 - Part 1\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"7-input.txt\").read_text().splitlines()\n\ndef recurse(point, coordinates) -> tuple:\n    if coordinates[point][1] != None:\n        return coordinates[point][1]\n    if not coordinates[point][0][0]:\n        p = recurse(coordinates[point][0][1], coordinates)\n        coordinates[point][1] = (p[0] + coordinates[point][0][2][0], p[1] + coordinates[point][0][2][1])\n        return coordinates[point][1]\n    else:\n        p1 = recurse(coordinates[point][0][1], coordinates)\n        p2 = recurse(coordinates[point][0][2], coordinates)\n        coordinates[point][1] = ((p1[0] + p2[0])//2, (p1[1] + p2[1])//2)\n        return coordinates[point][1]\n\ndef solve(lines):\n    coordinates = dict()\n    for line in lines:\n        l = line.split()\n        if 'at' in l:\n            c = tuple(map(int, l[3].split(',')))\n            coordinates[l[0]] = [None, c]\n        elif 'from' in l:\n            c = tuple(map(int, l[2].split(',')))\n            coordinates[l[0]] = [(0, l[4], c), None]\n        else:\n            coordinates[l[0]] = [(1, l[3], l[5]), None]\n    return \",\".join(map(str,recurse('SHOVEL', coordinates)))\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "10475,11012",
+            "elapsedMs": 14.87,
+            "exitCode": 0,
+            "command": "uv run aoc 7 1",
+            "verifiedAt": "2026-12-29T16:22:19Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "04abed76d663f6e09fab9ebf218b69a5a38c57f6bc2ad4dfc1726fe01ba58053"
+          }
+        },
+        {
+          "part": 2,
+          "path": "Day 7/7-2.py",
+          "filename": "7-2.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%207/7-2.py",
+          "lines": 45,
+          "sha256": "d586f91646e2b8b8f09b3a983fc577316e2569fe80c4211e21823d2722b295eb",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 7 - Part 2\"\"\"\n\nfrom pathlib import Path\nfrom z3 import *\n\ndef read_input():\n    return Path(__file__).with_name(f\"7-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    s = Solver()\n    for line in lines:\n        l = line.split()\n        if 'at' in l:\n            c = tuple(map(int, l[3].split(',')))\n            x1 = Real(l[0]+\"_x\")\n            y1 = Real(l[0]+\"_y\")\n            s.add(x1 == c[0])\n            s.add(y1 == c[1])\n        elif 'from' in l:\n            c = tuple(map(int, l[2].split(',')))\n            x1 = Real(l[0]+\"_x\")\n            y1 = Real(l[0]+\"_y\")\n            x2 = Real(l[4]+\"_x\")\n            y2 = Real(l[4]+\"_y\")\n            s.add(x1 == x2 + c[0])\n            s.add(y1 == y2 + c[1])\n        else:\n            x1 = Real(l[0]+\"_x\")\n            y1 = Real(l[0]+\"_y\")\n            x2 = Real(l[3]+\"_x\")\n            y2 = Real(l[3]+\"_y\")\n            x3 = Real(l[5]+\"_x\")\n            y3 = Real(l[5]+\"_y\")\n            s.add(x1 == (x2 + x3)/2)\n            s.add(y1 == (y2 + y3)/2)\n    X = [None, None]\n    if s.check() == sat:\n        m = s.model()\n        X = [m.eval(Real(\"X_x\")).as_long(), m.eval(Real(\"X_y\")).as_long()]\n    return \",\".join(map(str, X))\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "14327,13754",
+            "elapsedMs": 211.31,
+            "exitCode": 0,
+            "command": "uv run aoc 7 2",
+            "verifiedAt": "2026-12-29T16:22:19Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "9d75524a3c3d695c159cc691de2f62af9952d2eeca3a322356d1d090890789a4"
+          }
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "title": "Word Pass",
+      "p1": true,
+      "p2": false,
+      "complete": false,
+      "status": "cracked",
+      "statusLabel": "Partially open",
+      "stars": 1,
+      "folderExists": true,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/tree/main/Day%208",
+      "input": {
+        "exists": true,
+        "path": "Day 8/8-input.txt",
+        "bytes": 56,
+        "lines": 3,
+        "charset": {
+          "size": 26,
+          "description": "26 distinct characters",
+          "symbols": null
+        },
+        "dimensions": "3 line(s), widths 14–20",
+        "shape": "3 lines of seed and slice instructions",
+        "metrics": [
+          {
+            "label": "Seed length",
+            "value": "8"
+          },
+          {
+            "label": "Requested slice",
+            "value": "chars 1,392–1,407"
+          },
+          {
+            "label": "Expansion steps",
+            "value": "53"
+          },
+          {
+            "label": "Expanded length",
+            "value": "1,439 chars"
+          }
+        ],
+        "note": "Shape and statistics only — raw puzzle input stays out of the site."
+      },
+      "scripts": [
+        {
+          "part": 1,
+          "path": "Day 8/8-1.py",
+          "filename": "8-1.py",
+          "githubUrl": "https://github.com/theamankumarsingh/advent-of-code-2026/blob/main/Day%208/8-1.py",
+          "lines": 22,
+          "sha256": "7987beacf2b106c17b0b14de1d805281e33beb20fc7ac35d1f16e216cc222a2e",
+          "code": "#!/usr/bin/env python3\n\n\"\"\"Day 8 - Part 1\"\"\"\n\nfrom pathlib import Path\n\ndef read_input():\n    return Path(__file__).with_name(f\"8-input.txt\").read_text().splitlines()\n\ndef solve(lines):\n    seed = lines[0].split(\": \")[1]\n    start = int(lines[1].split(\": \")[1]) - 1\n    end = start + int(lines[2].split(\": \")[1])\n    i = 0\n    while len(seed) < end:\n        j = 2*i + 1\n        seed += seed[i:j][::-1]\n        i+=1\n    return seed[start:end]\n\nif __name__ == '__main__':\n    print(solve(read_input()))\n",
+          "verification": {
+            "status": "verified",
+            "output": "dfkhtpfbdhtpvkpf",
+            "elapsedMs": 14.21,
+            "exitCode": 0,
+            "command": "uv run aoc 8 1",
+            "verifiedAt": "2026-12-29T16:22:19Z",
+            "verifiedAtCommit": "5befd644588ca316a51a2e961f4d31ef74d919d5",
+            "pythonVersion": "3.15.3",
+            "cacheKey": "6cfd75b62448151525fc9e2f8140d77fd6986752b77cc235427464b1705b9af5"
+          }
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "title": "Peaceful Parlor",
+      "p1": false,
+      "p2": false,
+      "complete": false,
+      "status": "sealed",
+      "statusLabel": "Still sealed",
+      "stars": 0,
+      "folderExists": false,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026",
+      "input": {
+        "exists": false,
+        "path": null,
+        "metrics": []
+      },
+      "scripts": []
+    },
+    {
+      "day": 10,
+      "title": "Icy Expanse",
+      "p1": false,
+      "p2": false,
+      "complete": false,
+      "status": "sealed",
+      "statusLabel": "Still sealed",
+      "stars": 0,
+      "folderExists": false,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026",
+      "input": {
+        "exists": false,
+        "path": null,
+        "metrics": []
+      },
+      "scripts": []
+    },
+    {
+      "day": 11,
+      "title": "Sprawling Warehouse",
+      "p1": false,
+      "p2": false,
+      "complete": false,
+      "status": "sealed",
+      "statusLabel": "Still sealed",
+      "stars": 0,
+      "folderExists": false,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026",
+      "input": {
+        "exists": false,
+        "path": null,
+        "metrics": []
+      },
+      "scripts": []
+    },
+    {
+      "day": 12,
+      "title": "Unfathomable Workshop",
+      "p1": false,
+      "p2": false,
+      "complete": false,
+      "status": "sealed",
+      "statusLabel": "Still sealed",
+      "stars": 0,
+      "folderExists": false,
+      "folderUrl": "https://github.com/theamankumarsingh/advent-of-code-2026",
+      "input": {
+        "exists": false,
+        "path": null,
+        "metrics": []
+      },
+      "scripts": []
+    }
+  ]
+}

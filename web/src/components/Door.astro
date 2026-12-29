@@ -1,0 +1,62 @@
+---
+import { dayHref } from '../lib/site';
+import StarIcon from './StarIcon.astro';
+import DayArt from './DayArt.astro';
+
+interface Props {
+  day: any;
+}
+const { day } = Astro.props;
+const padded = String(day.day).padStart(2, '0');
+const labelBits = [
+  `Day ${day.day}`,
+  day.title,
+  day.statusLabel,
+  `${day.stars} of 2 stars`,
+  'open day page',
+].filter(Boolean);
+const metaParts = [
+  day.scripts.length === 1 ? 'Part 1 only' : day.complete ? '2 parts' : null,
+].filter(Boolean);
+---
+
+<a
+  class:list={['door', `door--${day.status}`]}
+  href={dayHref(day.day)}
+  aria-label={`${labelBits.join(', ')}.`}
+>
+  {day.day === 12 && (
+    <span class="door__topper" aria-hidden="true">
+      <StarIcon filled />
+    </span>
+  )}
+  <span class="door__inner" aria-hidden="true">
+    <span class="door__face door__face--front">
+      <DayArt day={day.day} class="door__art" />
+      <span class="door__tape" />
+      <span class="door__tiny">Day</span>
+      <span class="door__num">{padded}</span>
+      <span class:list={['door__stars', { 'door__stars--none': day.stars === 0 }]}>
+        {[0, 1].map((index) => (
+          <StarIcon filled={index < day.stars} />
+        ))}
+      </span>
+      <span class="door__status">{day.statusLabel}</span>
+      <span class="door__handle" />
+      {day.status === 'sealed' && <span class="door__ribbon" />}
+    </span>
+    <span class="door__face door__face--back">
+      <DayArt day={day.day} class="door__art" />
+      <span class="door__back-kicker">Day {day.day}</span>
+      <span class="door__back-title">{day.title}</span>
+      <span class="door__status">{day.statusLabel}</span>
+      <span class="door__back-stars">
+        <StarIcon filled={day.stars >= 1} />
+        <StarIcon filled={day.stars >= 2} />
+        <span>{day.stars} / 2 stars</span>
+      </span>
+      {metaParts.length > 0 && <span class="door__meta">{metaParts.join(' · ')}</span>}
+      <span class="door__open">Open Day {day.day} <span aria-hidden="true">→</span></span>
+    </span>
+  </span>
+</a>

@@ -1,0 +1,30 @@
+---
+const flakes = Array.from({ length: 54 }, (_, index) => {
+  const left = (index * 37 + 13) % 100;
+  const delay = ((index * 1.13 + 0.4) % 12).toFixed(2);
+  const tier = index % 7 === 0 ? 'crystal' : index % 3 === 0 ? 'near' : index % 3 === 1 ? 'mid' : 'far';
+  const size =
+    tier === 'near' ? 7 + (index % 3) : tier === 'far' ? 3 + (index % 2) : 4 + (index % 3);
+  const duration =
+    tier === 'near'
+      ? 6.5 + (index % 5) * 0.8
+      : tier === 'far'
+        ? 14 + (index % 7) * 1.1
+        : 9.5 + (index % 6) * 1.0;
+  const drift = (index % 2 === 0 ? 1 : -1) * (tier === 'near' ? 55 : tier === 'far' ? 22 : 38);
+  const sway = 7 + (index % 5) * 3;
+  const swayDuration = (2.8 + (index % 6) * 0.5).toFixed(2);
+  return { left, delay, duration, size, drift, sway, swayDuration, tier };
+});
+---
+
+<div class="snow-layer" aria-hidden="true">
+  {flakes.map((flake) => (
+    <span
+      class:list={['snowflake', `snowflake--${flake.tier}`]}
+      style={`--x:${flake.left}%;--delay:-${flake.delay}s;--duration:${flake.duration}s;--size:${flake.size}px;--drift:${flake.drift}px;--sway:${flake.sway}px;--sway-duration:${flake.swayDuration}s`}
+    >
+      <span class="snowflake__dot"></span>
+    </span>
+  ))}
+</div>

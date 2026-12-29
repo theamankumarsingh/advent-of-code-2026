@@ -1,0 +1,47 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+const bulbs = [
+  { x: 42, y: 15, color: 'brass' },
+  { x: 96, y: 21, color: 'berry' },
+  { x: 150, y: 14, color: 'frost' },
+  { x: 204, y: 22, color: 'pine' },
+  { x: 258, y: 15, color: 'brass' },
+  { x: 312, y: 21, color: 'berry' },
+  { x: 366, y: 14, color: 'frost' },
+  { x: 420, y: 22, color: 'pine' },
+  { x: 474, y: 15, color: 'brass' },
+  { x: 528, y: 21, color: 'berry' },
+  { x: 580, y: 15, color: 'frost' },
+];
+---
+
+<svg
+  class:list={['string-lights', className]}
+  viewBox="0 0 620 40"
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M0 8 C 45 32, 90 4, 140 16 S 230 30, 282 12 S 372 30, 424 13 S 520 28, 620 9"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+  {bulbs.map((bulb, index) => (
+    <g
+      class:list={['bulb', `bulb--${bulb.color}`]}
+      style={`--twinkle-delay: ${(index * 0.47).toFixed(2)}s`}
+    >
+      <line x1={bulb.x} y1={bulb.y - 5} x2={bulb.x} y2={bulb.y} stroke="currentColor" stroke-width="2" />
+      <path
+        d={`M${bulb.x - 5} ${bulb.y + 2} Q ${bulb.x} ${bulb.y - 3} ${bulb.x + 5} ${bulb.y + 2} L ${bulb.x + 3.2} ${bulb.y + 10} Q ${bulb.x} ${bulb.y + 13} ${bulb.x - 3.2} ${bulb.y + 10} Z`}
+      />
+    </g>
+  ))}
+</svg>

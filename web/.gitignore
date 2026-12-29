@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+
+# The repo-level Python .gitignore ignores any folder named scripts/ or lib/.
+# Keep the website's source folders tracked; only build output stays ignored.
+!scripts/
+!scripts/**
+!src/lib/
+!src/lib/**
+!src/scripts/
+!src/scripts/**

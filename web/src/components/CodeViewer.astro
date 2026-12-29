@@ -1,0 +1,46 @@
+---
+import { highlightPython } from '../lib/highlight';
+
+interface Props {
+  code: string;
+  id: string;
+  label: string;
+  filename: string;
+  lines: number;
+  githubUrl: string;
+}
+const { code, id, label, filename, lines, githubUrl } = Astro.props;
+const highlighted = await highlightPython(code);
+---
+
+<div class="code-panel">
+  <div class="code-panel__bar">
+    <span class="code-panel__label">{filename} · {lines} lines</span>
+    <span class="code-panel__actions">
+      <a class="code-panel__gh" href={githubUrl} target="_blank" rel="noopener noreferrer">
+        Solution file <span aria-hidden="true">↗</span>
+      </a>
+      <button class="copy-btn" type="button" data-copy-target={id} hidden>Copy code</button>
+      <span class="sr-only" aria-live="polite" data-copy-status></span>
+    </span>
+  </div>
+  <div
+    id={id}
+    class="code-panel__pre"
+    role="region"
+    tabindex="0"
+    aria-label={`${label} Python source, wraps to the panel width`}
+    set:html={highlighted}
+  >
+  </div>
+  <div class="code-panel__run" data-run-controls hidden>
+    <button class="run-btn" type="button" data-run-script={filename} hidden>Run &amp; time</button>
+  </div>
+  <div class="run-output" data-run-output aria-live="polite" hidden>
+    <div class="run-output__bar">
+      <span data-run-status>Browser run</span>
+      <span data-run-time></span>
+    </div>
+    <pre class="run-output__stdout" data-run-stdout></pre>
+  </div>
+</div>

@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Door from '../components/Door.astro';
+import HeroScene from '../components/HeroScene.astro';
+import PineSprig from '../components/PineSprig.astro';
+import StringLights from '../components/StringLights.astro';
+import StarIcon from '../components/StarIcon.astro';
+import { solutions } from '../lib/data';
+
+const repo = solutions.repo;
+const openCount = solutions.days.filter((day) => day.status === 'open').length;
+const partiallyOpenCount = solutions.days.filter((day) => day.status === 'cracked').length;
+const sealedCount = solutions.days.filter((day) => day.status === 'sealed').length;
+const totalDays = repo.totalDays;
+const title = 'Field Notes from Advent of Code 2026';
+const description =
+  'A cozy field notebook for Advent of Code 2026: twelve doors, Python solutions, and verified answers.';
+---
+
+<BaseLayout title={title} description={description} path="">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow">
+          <PineSprig class="hero__eyebrow-sprig" />
+          A Christmas advent solve log
+        </p>
+        <h1 class="hero__title">
+          Field Notes <span class="hero__title-from">from</span> Advent of Code
+          <span class="hero__title-year">2026</span>
+        </h1>
+        <p class="hero__lead">
+          Twelve paper doors, {repo.starsEarned} stars so far, and a Python repo for Advent of
+          Code 2026.
+        </p>
+
+        <div class="hero__stats" aria-label="Repository at a glance">
+          <div class="stat">
+            <span class="stat__num">{repo.daysComplete}<span class="stat__den">/{repo.totalDays}</span></span>
+            <span class="stat__label">complete days</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">{repo.starsEarned}<span class="stat__den">/{repo.starsPossible}</span></span>
+            <span class="stat__label">stars earned</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">{repo.scriptsCount}</span>
+            <span class="stat__label">solution scripts</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero__art">
+        <HeroScene />
+      </div>
+    </div>
+    <div class="wrap hero__lights">
+      <StringLights />
+    </div>
+  </section>
+
+  <section class="section calendar-section" id="calendar" aria-labelledby="calendar-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">12 doors · {repo.starsEarned} stars</p>
+          <h2 id="calendar-title" class="section-title">
+            <PineSprig class="section-title__sprig" />
+            The 12-door calendar
+          </h2>
+        </div>
+        <p class="section-lead">Hover or focus a door to peek inside.</p>
+      </div>
+
+      <div class="calendar-shell">
+        <div class="filter-bar" role="group" aria-labelledby="filter-label">
+          <span class="filter-bar__label" id="filter-label">Show doors</span>
+          <div class="filter-chips">
+            <input type="radio" name="door-filter" id="filter-all" checked />
+            <label for="filter-all">All <span class="filter-count">{totalDays}</span></label>
+            <input type="radio" name="door-filter" id="filter-open" />
+            <label for="filter-open">Door open <span class="filter-count">{openCount}</span></label>
+            <input type="radio" name="door-filter" id="filter-cracked" />
+            <label for="filter-cracked">Partially open <span class="filter-count">{partiallyOpenCount}</span></label>
+            <input type="radio" name="door-filter" id="filter-sealed" />
+            <label for="filter-sealed">Still sealed <span class="filter-count">{sealedCount}</span></label>
+          </div>
+        </div>
+
+        <div class="calendar-board">
+          <div class="calendar-grid">
+            {solutions.days.map((day) => (
+              <Door day={day} />
+            ))}
+          </div>
+        </div>
+
+        <p class="calendar-legend">
+          <span><StarIcon filled /> Door open — 2 stars</span>
+          <span><StarIcon filled /> Partially open — 1 star</span>
+          <span class="calendar-legend__sealed">Still sealed — 0 stars</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

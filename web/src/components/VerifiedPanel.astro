@@ -1,0 +1,21 @@
+---
+import type { ScriptLike } from '../lib/site';
+
+interface Props {
+  script: ScriptLike;
+  dayNumber: number;
+}
+const { script, dayNumber } = Astro.props;
+const v = script.verification;
+---
+
+<aside class="output-panel" aria-label={`Output for Day ${dayNumber} Part ${script.part}`}>
+  <p class="eyebrow">Output</p>
+  {v.status === 'verified' ? (
+    <p class="output-panel__answer">{v.output}</p>
+  ) : (
+    <p class="output-panel__answer output-panel__answer--muted">
+      {v.output ?? v.note ?? v.error ?? '— no output —'}
+    </p>
+  )}
+</aside>

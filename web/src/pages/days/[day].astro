@@ -1,0 +1,323 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StarIcon from '../../components/StarIcon.astro';
+import CodeViewer from '../../components/CodeViewer.astro';
+import VerifiedPanel from '../../components/VerifiedPanel.astro';
+import DayArt from '../../components/DayArt.astro';
+import { solutions, runner, getDay, getScript, getQuestion } from '../../lib/data';
+import {
+  dayHref,
+  href,
+  repoFileHref,
+  inlineCode,
+  formatNumber,
+} from '../../lib/site';
+
+export function getStaticPaths() {
+  return solutions.days.map((day) => ({
+    params: { day: String(day.day) },
+  }));
+}
+
+const dayNumber = Number(Astro.params.day);
+const day = getDay(dayNumber);
+const question = getQuestion(dayNumber);
+const entries = await getCollection('days');
+const entry = entries.find((item) => item.data.day === dayNumber);
+if (!entry) throw new Error(`Missing content file for Day ${dayNumber}`);
+
+const padded = String(dayNumber).padStart(2, '0');
+const totalDays = solutions.repo.totalDays;
+const title = `Day ${dayNumber} — ${day.title} · Field Notes from Advent of Code 2026`;
+const description =
+  day.status === 'sealed'
+    ? `Day ${dayNumber} of Advent of Code 2026: ${day.title}. The official puzzle statement is up, with no solution written yet.`
+    : `Day ${dayNumber} of Advent of Code 2026: ${day.title}. Read the puzzle, approach, complexity analysis, Python solution, and verified output for each part.`;
+const prevDay = dayNumber > 1 ? getDay(dayNumber - 1) : null;
+const nextDay = dayNumber < totalDays ? getDay(dayNumber + 1) : null;
+const partNumbers = [1, 2];
+const inputUrl = day.input.exists && day.input.path ? repoFileHref(day.input.path) : null;
+const runData = runner.days[String(dayNumber)] ?? null;
+const questionParts = new Map(question.parts.map((part) => [part.part, part.blocks]));
+---
+
+<BaseLayout title={title} description={description} path={`days/${dayNumber}/`}>
+  <section class="day-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href={href('')}>Field Notes</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${href('')}#calendar`}>Calendar</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Day {dayNumber}</span>
+      </nav>
+
+      <div class="day-hero__sign">
+        <div class="day-hero__number" aria-hidden="true">
+          <span class="day-hero__day-label">Day</span>
+          <span class="day-hero__day-num">{padded}</span>
+        </div>
+        <div class="day-hero__info">
+          <p class="eyebrow day-hero__eyebrow">Door {padded} of {totalDays}</p>
+          <h1 class="day-hero__title">Day {dayNumber}: {day.title}</h1>
+          <div class="day-hero__status-row">
+            <span class={`status-badge status-badge--${day.status}`}>
+              <StarIcon filled={day.stars > 0} />
+              {day.statusLabel}
+            </span>
+            <span class="day-stars" aria-label={`${day.stars} of 2 stars earned`}>
+              <StarIcon filled={day.stars >= 1} />
+              <StarIcon filled={day.stars >= 2} />
+              <span class="day-stars__text">{day.stars} / 2 stars</span>
+            </span>
+          </div>
+          <dl class="day-hero__meta">
+            <div>
+              <dt>Python</dt>
+              <dd>{solutions.repo.pythonVersion}</dd>
+            </div>
+            <div>
+              <dt>Input</dt>
+              <dd>
+                {inputUrl ? (
+                  <a href={inputUrl} rel="noopener noreferrer">
+                    {day.input.path?.split('/').pop()} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  'Not added yet'
+                )}
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div class="day-hero__art">
+          <DayArt day={dayNumber} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap day-body">
+    {partNumbers.map((part) => {
+      const blocks = questionParts.get(part);
+      const script = getScript(day, part);
+      if (!blocks && !script) return null;
+      const approach = part === 1 ? entry.data.approach1 : entry.data.approach2;
+      const complexity = part === 1 ? entry.data.complexity1 : entry.data.complexity2;
+      return (
+        <section class="day-part" id={`part-${part}`} aria-labelledby={`part-${part}-title`}>
+          <header class="day-part__head">
+            <div class="day-part__heading">
+              <span class="day-part__badge" aria-hidden="true">{String(part).padStart(2, '0')}</span>
+              <h2 id={`part-${part}-title`} class="day-part__title">Part {part}</h2>
+            </div>
+            <span class:list={['part-chip', script ? 'part-chip--open' : 'part-chip--sealed']}>
+              {script ? 'Solved' : 'Still sealed'}
+            </span>
+          </header>
+
+          {blocks && (
+            <div class="day-part__block">
+              <h3 class="day-part__label">Problem statement</h3>
+              <div class="problem-card prose">
+                {blocks.map((block) =>
+                  block.type === 'pre' ? (
+                    <pre class="problem-pre">{block.text}</pre>
+                  ) : (
+                    <p>{block.text}</p>
+                  ),
+                )}
+              </div>
+            </div>
+          )}
+
+          {script ? (
+            <>
+              {approach && (
+                <div class="day-part__block">
+                  <h3 class="day-part__label">Approach</h3>
+                  <div class="approach-card">
+                    <div class="approach-copy prose">
+                      <p set:html={inlineCode(approach)} />
+                    </div>
+                    {complexity && (
+                      <aside class="complexity-card" aria-label={`Complexity analysis for Part ${part}`}>
+                        <span class="approach-note__label">Complexity analysis</span>
+                        <p>{complexity}</p>
+                      </aside>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div class="day-part__block">
+                <h3 class="day-part__label">Code &amp; output</h3>
+                <article class="part-card" id={`solution-part-${part}`}>
+                  <div class="part-card__head">
+                    <h4 class="part-card__title">{script.filename}</h4>
+                  </div>
+                  <CodeViewer
+                    code={script.code}
+                    id={`code-${dayNumber}-${part}`}
+                    label={`Day ${dayNumber} Part ${part}`}
+                    filename={script.filename}
+                    lines={script.lines}
+                    githubUrl={script.githubUrl}
+                  />
+                  <VerifiedPanel script={script} dayNumber={dayNumber} />
+                </article>
+              </div>
+            </>
+          ) : (
+            <>
+              <div class="day-part__block">
+                <h3 class="day-part__label">Approach</h3>
+                <p class="approach-sealed">
+                  Still sealed — no Part {part} approach has been written yet.
+                </p>
+              </div>
+              <div class="day-part__block">
+                <h3 class="day-part__label">Code &amp; output</h3>
+                {day.status === 'sealed' ? (
+                  <section class="sealed-day-card" aria-labelledby="sealed-title">
+                    <div class="sealed-day-card__icon" aria-hidden="true">
+                      <StarIcon filled={false} />
+                    </div>
+                    <div>
+                      <p class="eyebrow">Door {padded} · Still sealed</p>
+                      <h4 id="sealed-title" class="section-title section-title--sm">
+                        Nothing has been written for Day {dayNumber} yet
+                      </h4>
+                      <p class="sealed-day-card__note">
+                        No code, output, or approach is invented for an unsolved day. The page
+                        will grow real content as soon as the solution lands in the repo.
+                      </p>
+                      <a class="btn btn--secondary" href={day.folderUrl} rel="noopener noreferrer">
+                        Visit the repository <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </section>
+                ) : (
+                  <article class="part-card part-card--sealed">
+                    <div class="part-card__head">
+                      <h4 class="part-card__title">Still sealed</h4>
+                    </div>
+                    <p class="part-card__sealed-copy">
+                      Part {part} is still sealed — the Day {dayNumber} folder has no{' '}
+                      {dayNumber}-{part}.py script yet, so there is no output to show or fabricate.
+                    </p>
+                    <a
+                      class="btn btn--secondary btn--small"
+                      href={day.folderUrl}
+                      rel="noopener noreferrer"
+                    >
+                      {day.folderExists ? `Browse Day ${dayNumber} on GitHub` : 'Visit the repository'}{' '}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                )}
+              </div>
+            </>
+          )}
+        </section>
+      );
+    })}
+
+    <section class="section-tight" aria-labelledby="input-title">
+      <div class="stats-card">
+        <div class="stats-card__head">
+          <div>
+            <p class="eyebrow">Puzzle input</p>
+            <h2 id="input-title" class="section-title section-title--sm">Input shape</h2>
+          </div>
+          {inputUrl && (
+            <a class="btn btn--secondary btn--small" href={inputUrl} rel="noopener noreferrer">
+              View input file <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+        {day.input.exists ? (
+          <>
+            <p class="stats-card__shape">{day.input.shape}</p>
+            <dl class="stats-grid">
+              <div class="stat-block">
+                <dt>Bytes</dt>
+                <dd>{formatNumber(day.input.bytes ?? 0)}</dd>
+              </div>
+              <div class="stat-block">
+                <dt>Lines</dt>
+                <dd>{formatNumber(day.input.lines ?? 0)}</dd>
+              </div>
+              <div class="stat-block">
+                <dt>Dimensions</dt>
+                <dd>{day.input.dimensions}</dd>
+              </div>
+              <div class="stat-block">
+                <dt>Character set</dt>
+                <dd>{day.input.charset?.description}</dd>
+              </div>
+              {day.input.metrics.map((metric) => (
+                <div class="stat-block">
+                  <dt>{metric.label}</dt>
+                  <dd>{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        ) : (
+          <p class="stats-card__empty">
+            This door is still sealed, so there is no input file to measure yet.
+          </p>
+        )}
+      </div>
+    </section>
+
+    <div class="day-footer-meta">
+      <a class="text-link" href={day.folderUrl} rel="noopener noreferrer">
+        {day.folderExists ? `Day ${dayNumber} folder on GitHub` : 'Repository on GitHub'}{' '}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <nav class="day-nav" aria-label="Day navigation">
+      {prevDay ? (
+        <a class="day-nav__link" href={dayHref(prevDay.day)}>
+          <span class="day-nav__dir"><span aria-hidden="true">←</span> Previous door</span>
+          <span class="day-nav__title">Day {prevDay.day} · {prevDay.title}</span>
+        </a>
+      ) : (
+        <a class="day-nav__link" href={`${href('')}#calendar`}>
+          <span class="day-nav__dir"><span aria-hidden="true">←</span> Back to</span>
+          <span class="day-nav__title">The 12-door calendar</span>
+        </a>
+      )}
+      {nextDay ? (
+        <a class="day-nav__link day-nav__link--next" href={dayHref(nextDay.day)}>
+          <span class="day-nav__dir">Next door <span aria-hidden="true">→</span></span>
+          <span class="day-nav__title">Day {nextDay.day} · {nextDay.title}</span>
+        </a>
+      ) : (
+        <a class="day-nav__link day-nav__link--next" href={`${href('')}#calendar`}>
+          <span class="day-nav__dir">All done <span aria-hidden="true">→</span></span>
+          <span class="day-nav__title">Back to the calendar</span>
+        </a>
+      )}
+    </nav>
+
+    {runData && (
+      <>
+        <script
+          type="application/json"
+          id="day-run-data"
+          set:html={JSON.stringify(runData).replace(/</g, '\\u003c')}
+        />
+        <script is:inline type="module" src={href('scripts/runner.js')}></script>
+      </>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/copy-button';
+</script>

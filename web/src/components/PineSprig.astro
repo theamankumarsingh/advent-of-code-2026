@@ -1,0 +1,25 @@
+---
+interface Props {
+  class?: string;
+  flip?: boolean;
+}
+const { class: className = '', flip = false } = Astro.props;
+---
+
+<svg
+  class:list={['pine-sprig', className, { 'pine-sprig--flip': flip }]}
+  viewBox="0 0 128 52"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M3 44 C 32 38, 70 28, 124 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M18 40c3-8 2-12 2-16M24 39c5-7 7-11 8-15M31 37c3-8 2-13 1-17M37 36c5-7 7-11 8-15M44 34c3-8 2-13 1-17M50 32c5-7 7-10 8-14M57 31c3-8 3-12 2-16M64 29c5-7 8-10 9-14M71 27c4-7 4-11 4-15M78 25c5-6 8-9 10-12M86 23c4-6 5-9 5-13M94 21c5-5 8-7 11-9M102 19c4-5 6-7 6-11M111 17c4-4 7-5 11-6" />
+    <path d="M22 41c1 5-1 8-2 10M32 37c1 5-1 8-2 10M42 35c1 5-1 8-2 10M53 32c1 5-1 8-2 9M63 30c1 4 0 7-1 9M74 27c1 4 0 7-1 8M84 24c1 4 0 6-1 8M95 21c1 3 0 6-1 7M106 18c1 3 0 5 0 7" />
+  </g>
+  <g class="pine-sprig__berry">
+    <circle cx="36" cy="21" r="3.4" />
+    <circle cx="42" cy="17" r="3.4" />
+    <circle cx="91" cy="12" r="3.2" />
+  </g>
+</svg>

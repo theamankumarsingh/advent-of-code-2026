@@ -1,0 +1,23 @@
+{
+  "name": "aoc-2026-field-notes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Field Notes from Advent of Code 2026 — static website",
+  "scripts": {
+    "data": "python3 scripts/build-data.py",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node tests/check_budgets.mjs && node tests/check_site.mjs && python3 tests/status_parity.py && node tests/check_runner.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.2",
+    "shiki": "3.23.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  }
+}

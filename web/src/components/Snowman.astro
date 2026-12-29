@@ -1,0 +1,59 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['snowman', className]}
+  viewBox="0 0 140 172"
+  aria-hidden="true"
+  focusable="false"
+>
+  <ellipse cx="70" cy="159" rx="45" ry="8" fill="#1E2622" opacity="0.12" />
+  <!-- twig arms -->
+  <g fill="none" stroke="#6B4A2B" stroke-width="3" stroke-linecap="round">
+    <path d="M44 106 C 31 100, 21 91, 15 78" />
+    <path d="M28 94 L 18 96 M22 86 L 15 87" />
+    <path d="M96 106 C 110 100, 120 90, 126 78" />
+    <path d="M112 93 L 122 95 M118 85 L 125 86" />
+  </g>
+  <!-- body -->
+  <circle cx="70" cy="127" r="36" fill="#FFFDF6" stroke="#1E2622" stroke-width="3" />
+  <path d="M39 142 C 48 157, 60 163, 70 163 C 82 163, 94 155, 101 139 C 90 149, 78 151, 70 151 C 58 151, 47 148, 39 142 Z" fill="#DCE9E6" opacity="0.7" />
+  <circle cx="70" cy="86" r="28" fill="#FFFDF6" stroke="#1E2622" stroke-width="3" />
+  <path d="M45 97 C 53 109, 63 114, 70 114 C 80 114, 90 108, 96 96 C 87 104, 78 106, 70 106 C 60 106, 52 103, 45 97 Z" fill="#DCE9E6" opacity="0.65" />
+  <circle cx="70" cy="48" r="23" fill="#FFFDF6" stroke="#1E2622" stroke-width="3" />
+  <!-- buttons -->
+  <g fill="#123B2A">
+    <circle cx="70" cy="114" r="3.2" />
+    <circle cx="70" cy="130" r="3.2" />
+    <circle cx="70" cy="146" r="3.2" />
+    <circle cx="70" cy="80" r="2.8" />
+    <circle cx="70" cy="92" r="2.8" />
+  </g>
+  <!-- scarf -->
+  <path d="M47 65 C 58 74, 82 74, 93 65 L 95 76 C 82 85, 58 85, 45 76 Z" fill="#9E2B3A" stroke="#1E2622" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M84 78 L 97 104 L 85 109 L 77 82 Z" fill="#9E2B3A" stroke="#1E2622" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M83 88 L 94 85 M86 97 L 97 94" stroke="#FBF5E8" stroke-width="2.2" stroke-linecap="round" />
+  <!-- face -->
+  <g fill="#1E2622">
+    <circle cx="61" cy="44" r="2.8" />
+    <circle cx="79" cy="44" r="2.8" />
+    <circle cx="61" cy="58" r="1.7" />
+    <circle cx="70" cy="61" r="1.7" />
+    <circle cx="79" cy="58" r="1.7" />
+  </g>
+  <path d="M70 48 L 92 53 L 70 56 Z" fill="#D9822B" stroke="#1E2622" stroke-width="2" stroke-linejoin="round" />
+  <!-- hat -->
+  <path d="M54 22 L 57 5 Q 70 1 83 5 L 86 22 Z" fill="#1E2622" />
+  <rect x="46" y="20" width="48" height="8" rx="4" fill="#1E2622" />
+  <rect x="55" y="14" width="30" height="6" fill="#C89B47" />
+  <g>
+    <path d="M86 12 C 92 5, 102 4, 106 7 C 101 12, 93 14, 86 12 Z" fill="#2E6B4E" />
+    <path d="M86 12 C 88 4, 96 0, 102 1 C 99 8, 93 13, 86 12 Z" fill="#3E8060" />
+    <circle cx="88" cy="15" r="2.8" fill="#9E2B3A" />
+    <circle cx="93" cy="16" r="2.8" fill="#9E2B3A" />
+  </g>
+</svg>
